@@ -1,0 +1,16 @@
+@font-face{
+ font-family:"Arsa Display";src:url("NotoSerifDisplay-Bold.ttf") format("truetype");font-style:normal;font-weight:700;font-display:swap
+}
+@font-face{
+ font-family:"Arsa Mono";src:url("NotoSansMono-Regular.ttf") format("truetype");font-style:normal;font-weight:400 500;font-display:swap
+}
+:root{--arsa-display:"Arsa Display","Georgia",serif;--mono:"Arsa Mono",ui-monospace,Consolas,monospace}
+.welcome-page .welcome-hero h1,.guide-page .guide-reading .article-body h2,.welcome-demo h2,#lab h1{
+ font-family:var(--arsa-display);font-weight:700;letter-spacing:-.035em;line-height:1.12
+}
+.welcome-page .welcome-hero h1{font-size:clamp(2.95rem,6.4vw,6.1rem)}
+.welcome-page .welcome-hero h1 em{letter-spacing:-.045em}
+.guide-page .guide-reading .article-body h2{font-size:clamp(2rem,4vw,3.27rem)}
+@media(max-width:640px){
+ .welcome-page .welcome-hero h1{font-size:clamp(2.6rem,10.5vw,4.2rem)}
+}

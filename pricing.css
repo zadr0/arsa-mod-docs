@@ -1,0 +1,43 @@
+body.guide-page .guide-reading .article-body section:not([hidden]){animation:none}
+/* Plans read across the page, each with its own vertical baseline. */
+#plans .plans-list{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(15px,3vw,37px);
+ list-style:none;max-width:53rem;margin:17px 0 0;padding:0
+}
+#plans .plan-row{display:grid;grid-template-rows:44px auto minmax(44px,auto) 1fr;align-items:start;row-gap:5px;min-width:0;padding:8px 0 17px}
+#plans .plan-icon{display:block;width:36px;height:36px}
+#plans .plan-row h3{margin:0;padding:0;border:0;font-size:1.27rem;font-weight:670;line-height:1.25;color:#f0e7f6}
+#plans .plan-price{margin:0;line-height:1.6;font-size:1.04rem;color:#ebe0f2}
+#plans .plan-amount{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;vertical-align:baseline}
+#plans .plan-price strong{font-weight:730;color:#fbf3fe}
+#plans .ars-star{width:1em;height:1em;fill:#efc76d;stroke:none;flex:none}
+#plans .ars-star-fold{fill:#fff1af}
+#plans .plan-period{margin-inline-start:.3em;color:#c3adcd;font-size:.93rem}
+#plans .plan-features{display:grid;gap:4px;margin:0;padding:0;list-style:none;font-size:1rem;line-height:1.49;color:#ddd0e5}
+#plans .plan-features li{position:relative;margin:0;padding-inline-start:13px}
+#plans .plan-features li::before{content:"";position:absolute;inset-inline-start:0;top:.69em;width:4px;height:1px;background:#ac86c4}
+#plans .plan-trial{display:flex;gap:10px;align-items:flex-start;max-width:53rem;border-top:1px solid #b693c845;margin:7px 0 4px;padding:14px 0 0;color:#cdbbd7;font-size:.94rem}
+#plans .plan-trial img{flex:none;margin-top:1px}
+#plans .plan-trial p{margin:0;line-height:1.55}
+#plans .plan-trial p:first-child{color:#eee0f4}
+@media(max-width:670px){
+ #plans .plans-list{grid-template-columns:1fr;gap:0}
+ #plans .plan-row{grid-template-columns:36px minmax(0,1fr);grid-template-rows:auto auto auto;column-gap:12px;padding:14px 0 15px}
+ #plans .plan-row+.plan-row{border-top:1px solid #b693c82e}
+ #plans .plan-icon{grid-row:1/3}
+ #plans :is(.plan-row h3,.plan-price,.plan-features){grid-column:2}
+}
+/* During the first paint, reveal the linked chapter rather than the whole guide. */
+html[data-chapter-boot] .guide-reading .article-body section[data-search]{display:none}
+html[data-chapter-boot="start"] .guide-reading #start,
+html[data-chapter-boot="settings"] .guide-reading #settings,
+html[data-chapter-boot="commands"] .guide-reading #commands,
+html[data-chapter-boot="filters"] .guide-reading #filters,
+html[data-chapter-boot="plans"] .guide-reading #plans,
+html[data-chapter-boot="asl"] .guide-reading #asl,
+html[data-chapter-boot="imports"] .guide-reading #imports,
+html[data-chapter-boot="instructions"] .guide-reading #instructions,
+html[data-chapter-boot="permissions"] .guide-reading #permissions,
+html[data-chapter-boot="storage"] .guide-reading #storage,
+html[data-chapter-boot="faq"] .guide-reading #faq{display:block}
+.guide-reading h2[tabindex="-1"]:focus{outline:none}

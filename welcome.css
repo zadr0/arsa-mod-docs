@@ -1,0 +1,93 @@
+.welcome-page{--welcome-ink:#110e17;--welcome-soft:#c7bdcf;--welcome-violet:#d5b5ec;background:radial-gradient(ellipse at 76% 29%,#2c1d3d 0%,#15111c 39%,#110e16 75%);min-height:100vh}
+.welcome-page .top,.guide-page .top{background:#16111dc9;border-color:#a180b331;backdrop-filter:blur(19px) saturate(129%)}
+.welcome-page .top-inner{max-width:1440px}.welcome-page .search-open{width:auto;gap:8px;padding-inline:10px}.welcome-page .search-open kbd{margin-left:3px}
+.welcome-page .brand small{margin-top:4px}
+.welcome-main{width:min(100%,1440px);margin:auto;padding:0 clamp(19px,5vw,72px)}
+.welcome-hero{min-height:clamp(495px,76vh,730px);display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(12px,4vw,55px);align-items:center;isolation:isolate;position:relative}
+.welcome-hero::before{content:"";position:absolute;z-index:-1;inset:14% 0 10% 43%;border-radius:50%;background:radial-gradient(ellipse at center,#6a42812e,transparent 68%);pointer-events:none}
+.welcome-copy{position:relative;z-index:1;animation:welcome-in .68s cubic-bezier(.22,.7,.25,1) both}
+.welcome-eyebrow{display:inline-flex;align-items:center;gap:9px;font:.76rem/1.4 var(--mono);font-weight:700;text-transform:uppercase;letter-spacing:.17em;color:#d4b8e3}
+.welcome-eyebrow span{display:block;width:7px;height:7px;border-radius:2px;background:#bd91da;transform:rotate(45deg);box-shadow:0 0 16px #bf8eea63}
+.welcome-hero h1{margin:.23em 0 .18em;font-size:clamp(3.1rem,7.05vw,7rem);line-height:.98;letter-spacing:-.074em;font-weight:750;color:#f2eaf6}
+.welcome-hero h1 em{color:#dfbfef;font-style:normal;background:linear-gradient(160deg,#f2d9f9 14%,#d3a6e6 48%,#ac8acc 92%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.welcome-description{max-width:37ch;color:var(--welcome-soft);font-size:clamp(1.1rem,1.6vw,1.32rem);line-height:1.69}
+.welcome-actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:26px}
+.welcome-actions .btn{min-height:49px;border-radius:13px;padding:10px 16px;font-size:.94rem;gap:8px;transition:transform .2s ease,background .2s ease,border-color .2s ease,box-shadow .2s ease}
+.welcome-actions .btn:hover{transform:translateY(-2px)}
+.welcome-actions .btn svg{width:17px;height:17px}
+.welcome-primary,.welcome-secondary,.welcome-card,.guide-play{border:1px solid transparent;background-clip:padding-box;backdrop-filter:blur(15px) saturate(130%);position:relative}
+.welcome-primary{background:linear-gradient(145deg,#a67dc4cf 0%,#714d89cc 58%,#67477cdb 100%);border-color:#c19bdc96;box-shadow:inset 0 1px #f2d7ff6e,0 7px 29px #65368e43;color:#fff6ff}
+.welcome-primary:hover{background:linear-gradient(145deg,#b58bd3e6,#865ea2d8);box-shadow:inset 0 1px #f9ebff95,0 7px 33px #9b59c660}
+.welcome-secondary{background:linear-gradient(150deg,#5439665c,#271c353d);border-color:#af90c14b;box-shadow:inset 0 1px #eed6fb1d;color:#ecd9f4}.welcome-secondary:hover{border-color:#c7a5dc8f;background:#442f5496}
+.welcome-art{position:relative;isolation:isolate;display:grid;place-items:center;min-width:0;animation:welcome-art-in .95s cubic-bezier(.22,.7,.25,1) .12s both}
+.welcome-art img{position:relative;width:100%;height:auto;object-fit:contain;transform:translateY(0);animation:glass-drift 4.8s ease-in-out .85s 1 both}
+.glass-halo{position:absolute;z-index:-1;inset:11% 5% 12%;background:radial-gradient(ellipse at 52% 48%,#9457ca40 0%,#57318625 44%,transparent 74%);animation:halo-settle 3.8s ease-out .35s 1 both}
+.welcome-paths{border-top:1px solid #a784b332;padding:25px 0 clamp(40px,6vw,85px)}.welcome-paths h2{font-size:clamp(1.5rem,2.1vw,2rem);margin:0 0 15px;color:#e9dcef}
+.welcome-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.welcome-card{display:flex;align-items:center;gap:12px;background:linear-gradient(145deg,#442e544f,#211a2b85);border-color:#9775a444;box-shadow:inset 0 1px #f2d6fb13;color:#eaddf1;border-radius:15px;padding:14px;min-height:83px;transition:transform .2s ease,background .2s ease,border-color .2s ease}
+.welcome-card:hover{transform:translateY(-3px);border-color:#bc94d285;background:linear-gradient(145deg,#4d326367,#29203291)}
+.way-icon{display:grid;place-items:center;width:42px;height:42px;flex:none;border-radius:11px;border:1px solid #9c76b265;background:linear-gradient(140deg,#65477494,#35273f8a);color:#e6c8f5;box-shadow:inset 0 1px #e5c6f93a}
+.welcome-card b,.welcome-card small{display:block;line-height:1.34}.welcome-card b{font-size:1rem}.welcome-card small{font-size:.86rem;color:#c5b5cd;margin-top:3px}
+.guide-page{background:radial-gradient(ellipse at 87% -8%,#271936 0%,#121018 39%);min-height:100vh}
+.guide-page .layout{max-width:1390px}
+.guide-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 0 15px;border-bottom:1px solid #65517059;margin-bottom:12px}
+.guide-heading nav{display:flex;align-items:center;gap:10px;color:#c0accb;font:.83rem/1.5 var(--mono);flex-wrap:wrap}
+.guide-heading nav a:hover{color:#edcdf7}.guide-heading nav span[aria-hidden]{color:#8d72a3}
+.guide-play{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(145deg,#4231517d,#24193285);border:1px solid #7e629160;color:#e8d7f1;border-radius:10px;padding:7px 9px;font-size:.77rem;font-weight:680}
+.guide-play:hover{background:#473358;border-color:#a484b5}
+.guide-play svg{width:15px;height:15px;flex:none}
+.guide-reading{display:block;max-width:960px;margin:0 0 0 0}
+.guide-reading .article-body{margin-top:0}
+.guide-reading .article-body section{padding:27px 0 26px}
+.guide-reading .article-body h2{font-size:clamp(2.12rem,4.5vw,3.55rem);max-width:26ch;margin:8px 0 16px}
+.guide-reading .article-body p{max-width:73ch}
+.guide-reading .article-body section:not([hidden]){animation:chapter-in .27s ease-out both}
+.guide-reading .code-box,.guide-reading .data-table{box-shadow:inset 0 1px #d8bbed0c}
+.guide-studio{display:block;max-width:660px;margin:22px 0 14px}
+.guide-studio .studio-title{background:linear-gradient(120deg,#49335771,#20192b);backdrop-filter:blur(12px)}
+.language-switch[open] nav{animation:chapter-in .2s ease-out both}
+@keyframes welcome-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes welcome-art-in{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes glass-drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes halo-settle{from{opacity:.5;transform:scale(.94)}50%{opacity:1}to{opacity:.82;transform:scale(1.015)}}
+@keyframes chapter-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:920px){
+ .welcome-hero{min-height:490px;gap:8px}
+ .welcome-hero h1{font-size:clamp(2.85rem,7.3vw,5.6rem)}
+ .welcome-card{padding:11px;gap:7px}
+ .way-icon{width:37px;height:37px}
+}
+@media(max-width:640px){
+ .welcome-hero{min-height:0;grid-template-columns:minmax(0,1fr);padding-top:41px;padding-bottom:12px;gap:0}
+ .welcome-hero h1{font-size:clamp(3rem,12vw,4.8rem)}
+ .welcome-description{max-width:34ch;font-size:1.11rem;line-height:1.56}
+ .welcome-art{width:min(94%,390px);margin:-9px auto -16px}
+ .welcome-cards{grid-template-columns:minmax(0,1fr)}
+ .welcome-card{min-height:64px;gap:10px}
+ .welcome-actions{margin-top:20px;gap:8px}
+ .welcome-actions .btn{font-size:.85rem;padding:9px 10px;min-height:45px}
+ .welcome-page .search-open{width:39px;padding:5px}
+ .welcome-paths h2{font-size:1.48rem}
+ .guide-reading .article-body h2{font-size:2.05rem}
+ .guide-heading{padding-top:2px}
+}
+@media(prefers-reduced-motion:reduce){
+ .welcome-copy,.welcome-art,.welcome-art img,.glass-halo,.guide-reading .article-body section:not([hidden]),.language-switch[open] nav{animation:none!important}
+ .welcome-actions .btn,.welcome-card{transition:none!important}
+ .welcome-actions .btn:hover,.welcome-card:hover{transform:none}
+ ::view-transition-old(root),::view-transition-new(root){animation-duration:0s!important}
+}
+/* Only the logo catches the light; the surface behind it stays still. */
+.welcome-art::after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ mask:url("glass-mark.svg") center/contain no-repeat;
+ background:linear-gradient(116deg,transparent 43%,#fff 52%,transparent 61%) -90% 50%/220% 100% no-repeat;
+ mix-blend-mode:screen;opacity:0;
+ animation:arca-glint 2.05s ease-in-out .8s both
+}
+@keyframes arca-glint{
+ from{opacity:0;background-position:145% 50%}
+ 32%,62%{opacity:.19}
+ to{opacity:0;background-position:-37% 50%}
+}
+@media(prefers-reduced-motion:reduce){.welcome-art::after{animation:none}}

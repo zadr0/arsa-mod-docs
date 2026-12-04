@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#13101c"><meta name="description" content="Arsa Mod Playground · ASL и схемы QSL">
+<title>Arsa Mod · Playground</title>
+<link rel="icon" type="image/svg+xml" href="arsa.svg">
+<link rel="stylesheet" href="playground.css">
+<script src="playground.js" defer></script>
+<link rel="stylesheet" href="syntax.css"><script src="syntax.js" defer></script><link rel="stylesheet" href="type.css"></head>
+<body>
+<a class="skip" href="#lab" data-t="skip">Перейти к редактору</a>
+<div class="ambient" aria-hidden="true"></div>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" id="home-link" href="./"><img src="arsa.svg" alt="" width="40" height="40"><span>Arsa <strong>Mod</strong><small data-t="back">К документации</small></span></a>
+    <div class="engine"><span class="led" id="engine-light"></span>WebAssembly <span id="engine-status" data-t="loading">Загрузка</span></div>
+  </div>
+</header>
+<main class="wrap" id="lab">
+  <section class="intro">
+    <p class="eyebrow">ARSA LAB / 01</p>
+    <h1>Playground<span>.</span></h1>
+    <p data-t="intro">Проверяй команды ASL и схемы QSL до установки в бота. Код выполняется в браузере, без отправки в Telegram.</p>
+  </section>
+  <div class="workbench" id="bench">
+    <div class="lab-nav">
+      <div role="tablist" aria-label="Режим" id="modes">
+        <button type="button" role="tab" id="asl-tab" aria-selected="true" aria-controls="asl-panel" data-mode="asl"><span aria-hidden="true">{ }</span> ASL</button>
+        <button type="button" role="tab" id="qsl-tab" aria-selected="false" aria-controls="qsl-panel" tabindex="-1" data-mode="qsl"><span aria-hidden="true">▧</span> QSL</button>
+      </div>
+      <label class="examples"><span data-t="examples">Примеры</span><select id="examples"></select></label>
+    </div>
+    <div class="split">
+      <div class="editor-side">
+        <div role="tabpanel" aria-labelledby="asl-tab" id="asl-panel">
+          <label for="asl-source" class="field-head"><span data-t="command">Код команды</span><code>command.asl</code></label>
+          <div class="syntax-editor"><pre class="syntax-mirror" aria-hidden="true"></pre><textarea id="asl-source" data-syntax="asl" rows="10" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" maxlength="8192"></textarea></div>
+          <label for="asl-args" class="field-head arguments"><span data-t="args">Аргументы вызова</span><code>/command …</code></label>
+          <input id="asl-args" type="text" autocomplete="off" spellcheck="false" maxlength="4096" placeholder="/mul 6 7">
+          <label class="schema-check"><input type="checkbox" id="use-schema"><span data-t="attach">Подключить схему из вкладки QSL</span></label>
+        </div>
+        <div role="tabpanel" aria-labelledby="qsl-tab" id="qsl-panel" hidden>
+          <label for="qsl-source" class="field-head"><span data-t="schema">Код схемы</span><code>schema.qsl</code></label>
+          <div class="syntax-editor"><pre class="syntax-mirror" aria-hidden="true"></pre><textarea id="qsl-source" data-syntax="qsl" rows="10" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" maxlength="8192"></textarea></div>
+          <p class="hint" data-t="schemaHint">Проверка использует ограничения схем ASL. Эту схему можно подключить на вкладке ASL.</p>
+        </div>
+        <div class="actions">
+          <button type="button" disabled id="run" class="run" data-t="run">Запустить</button><kbd aria-label="Ctrl or Command plus Enter"><span id="modifier">Ctrl</span> Enter</kbd>
+          <button type="button" class="quiet reset" disabled id="reset" data-t="reset">Сбросить данные</button>
+        </div>
+      </div>
+      <section class="result-side" aria-labelledby="results-title">
+        <header class="result-head"><h2 id="results-title" data-t="output">Результат</h2><span class="state" id="state">Ожидание</span></header>
+        <div id="live" role="status" aria-live="polite"><p id="message" data-t="empty">Запусти пример или напиши свой код.</p></div>
+        <pre id="returned" hidden tabindex="0"></pre>
+        <div id="fields-wrap" hidden>
+          <div class="table-clip"><table>
+            <thead><tr><th scope="col" data-t="field">Поле</th><th scope="col" data-t="type">Тип</th><th scope="col" data-t="range">Диапазон</th><th scope="col" data-t="required">Присутствие</th></tr></thead>
+            <tbody id="fields"></tbody>
+          </table></div>
+        </div>
+        <button type="button" class="quiet" id="locate" data-t="locate" hidden>Показать в редакторе</button>
+      </section>
+    </div>
+    <footer class="workbench-foot"><span class="privacy-icon" aria-hidden="true">◌</span><p data-t="limits">Контекст чата тестовый, данные живут только в этой вкладке. Права Telegram здесь не проверяются; сообщение движка может быть на русском.</p></footer>
+  </div>
+  <noscript><p>Playground requires JavaScript and WebAssembly.</p></noscript>
+</main>
+</body>
+</html>

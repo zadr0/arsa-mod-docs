@@ -1,10 +1,16 @@
 body.guide-page .guide-reading .article-body section:not([hidden]){animation:none}
 /* Plans read across the page, each with its own vertical baseline. */
 #plans .plans-list{
- display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(15px,3vw,37px);
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(9px,1.6vw,16px);
  list-style:none;max-width:53rem;margin:17px 0 0;padding:0
 }
-#plans .plan-row{display:grid;grid-template-rows:44px auto minmax(44px,auto) 1fr;align-items:start;row-gap:5px;min-width:0;padding:8px 0 17px}
+#plans .plan-row{
+ display:grid;grid-template-rows:43px auto minmax(35px,auto) 1fr;align-items:start;row-gap:5px;min-width:0;
+ padding:clamp(12px,1.6vw,18px);border:1px solid #ab8ac52c;border-radius:16px;
+ background:linear-gradient(155deg,#b989db0a,transparent 71%),#17131d
+}
+#plans .plan-row:nth-child(2){border-color:#b997d444}
+#plans .plan-row:nth-child(3){border-color:#bc96db57;background:linear-gradient(155deg,#b989db13,transparent 71%),#191420}
 #plans .plan-icon{display:block;width:36px;height:36px}
 #plans .plan-row h3{margin:0;padding:0;border:0;font-size:1.27rem;font-weight:670;line-height:1.25;color:#f0e7f6}
 #plans .plan-price{margin:0;line-height:1.6;font-size:1.04rem;color:#ebe0f2}
@@ -16,16 +22,29 @@ body.guide-page .guide-reading .article-body section:not([hidden]){animation:non
 #plans .plan-features{display:grid;gap:4px;margin:0;padding:0;list-style:none;font-size:1rem;line-height:1.49;color:#ddd0e5}
 #plans .plan-features li{position:relative;margin:0;padding-inline-start:13px}
 #plans .plan-features li::before{content:"";position:absolute;inset-inline-start:0;top:.69em;width:4px;height:1px;background:#ac86c4}
-#plans .plan-trial{display:flex;gap:10px;align-items:flex-start;max-width:53rem;border-top:1px solid #b693c845;margin:7px 0 4px;padding:14px 0 0;color:#cdbbd7;font-size:.94rem}
-#plans .plan-trial img{flex:none;margin-top:1px}
-#plans .plan-trial p{margin:0;line-height:1.55}
-#plans .plan-trial p:first-child{color:#eee0f4}
+#plans .plan-trial{
+ display:grid;grid-template-columns:28px minmax(0,1fr) auto;grid-template-areas:"mark title title" ". rules rules";
+ gap:8px 12px;align-items:start;max-width:53rem;margin:16px 0 0;padding:15px clamp(12px,1.6vw,18px);
+ border:1px solid #b997d448;border-radius:16px;background:#201828;color:#d7c9df
+}
+#plans .trial-icon{grid-area:mark;align-self:start}
+#plans .trial-head{grid-area:title;display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:3px 16px}
+#plans .trial-head h3{margin:0;padding:0;border:0;color:#f4ebf8;font-size:1.14rem;line-height:1.35}
+#plans .plan-trial p{margin:0;line-height:1.5}
+#plans .trial-price{color:#f7e7c6}
+#plans .trial-price .plan-amount{margin-inline-end:.18rem}
+#plans .trial-conditions{grid-area:rules;display:grid;gap:4px;color:#d9cbe1;font-size:.95rem}
+#plans .trial-conditions strong{color:#f0e6f5;font-weight:670}
+#plans .trial-command{white-space:nowrap;color:#ebc7fa;font-weight:680}
+#plans .plan-minimum{max-width:53rem;margin:9px 0 0;padding-inline:3px;color:#bfb0ca;font-size:.9rem;line-height:1.5}
 @media(max-width:670px){
- #plans .plans-list{grid-template-columns:1fr;gap:0}
- #plans .plan-row{grid-template-columns:36px minmax(0,1fr);grid-template-rows:auto auto auto;column-gap:12px;padding:14px 0 15px}
- #plans .plan-row+.plan-row{border-top:1px solid #b693c82e}
+ #plans .plans-list{grid-template-columns:1fr;gap:9px}
+ #plans .plan-row{grid-template-columns:36px minmax(0,1fr);grid-template-rows:auto auto auto;column-gap:12px;padding:12px 14px 14px}
  #plans .plan-icon{grid-row:1/3}
  #plans :is(.plan-row h3,.plan-price,.plan-features){grid-column:2}
+}
+@media(max-width:360px){
+ #plans .plan-trial{grid-template-areas:"mark title title" "rules rules rules"}
 }
 /* During the first paint, reveal the linked chapter rather than the whole guide. */
 html[data-chapter-boot] .guide-reading .article-body section[data-search]{display:none}

@@ -1,12 +1,13 @@
 body.guide-page .guide-reading .article-body section:not([hidden]){animation:none}
-/* Plans read across the page, each with its own vertical baseline. */
+/* Respond to the available article width, not the browser chrome or sidebar. */
+#plans{container:arsa-pricing / inline-size}
 #plans .plans-list{
- display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(9px,1.6vw,16px);
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(13px,2vw,20px);
  list-style:none;max-width:53rem;margin:17px 0 0;padding:0
 }
 #plans .plan-row{
- display:grid;grid-template-rows:43px auto minmax(35px,auto) 1fr;align-items:start;row-gap:5px;min-width:0;
- padding:clamp(12px,1.6vw,18px);border:1px solid #ab8ac52c;border-radius:16px;
+ display:grid;grid-template-rows:43px auto auto 1fr;align-items:start;row-gap:6px;min-width:0;
+ padding:19px clamp(18px,2vw,24px) 22px;border:1px solid #ab8ac539;border-radius:16px;
  background:linear-gradient(155deg,#b989db0a,transparent 71%),#17131d
 }
 #plans .plan-row:nth-child(2){border-color:#b997d444}
@@ -19,32 +20,36 @@ body.guide-page .guide-reading .article-body section:not([hidden]){animation:non
 #plans .ars-star{width:1em;height:1em;fill:#efc76d;stroke:none;flex:none}
 #plans .ars-star-fold{fill:#fff1af}
 #plans .plan-period{margin-inline-start:.3em;color:#c3adcd;font-size:.93rem}
-#plans .plan-features{display:grid;gap:4px;margin:0;padding:0;list-style:none;font-size:1rem;line-height:1.49;color:#ddd0e5}
-#plans .plan-features li{position:relative;margin:0;padding-inline-start:13px}
+#plans .plan-features{display:grid;gap:8px;min-width:0;margin:7px 0 0;padding:12px 0 0;border-top:1px solid #b997d42b;list-style:none;font-size:1rem;line-height:1.55;color:#ddd0e5}
+#plans .plan-features li{position:relative;margin:0;padding-inline-start:15px;overflow-wrap:anywhere}
 #plans .plan-features li::before{content:"";position:absolute;inset-inline-start:0;top:.69em;width:4px;height:1px;background:#ac86c4}
 #plans .plan-trial{
- display:grid;grid-template-columns:28px minmax(0,1fr) auto;grid-template-areas:"mark title title" ". rules rules";
- gap:8px 12px;align-items:start;max-width:53rem;margin:16px 0 0;padding:15px clamp(12px,1.6vw,18px);
+ display:grid;grid-template-columns:28px minmax(0,1fr);grid-template-areas:"mark title" "rules rules";
+ gap:12px 12px;align-items:start;max-width:53rem;margin:20px 0 0;padding:18px clamp(18px,2vw,24px);
  border:1px solid #b997d448;border-radius:16px;background:#201828;color:#d7c9df
 }
 #plans .trial-icon{grid-area:mark;align-self:start}
-#plans .trial-head{grid-area:title;display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:3px 16px}
+#plans .trial-head{grid-area:title;display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px 16px}
 #plans .trial-head h3{margin:0;padding:0;border:0;color:#f4ebf8;font-size:1.14rem;line-height:1.35}
 #plans .plan-trial p{margin:0;line-height:1.5}
 #plans .trial-price{color:#f7e7c6}
 #plans .trial-price .plan-amount{margin-inline-end:.18rem}
-#plans .trial-conditions{grid-area:rules;display:grid;gap:4px;color:#d9cbe1;font-size:.95rem}
+#plans .trial-conditions{grid-area:rules;display:grid;gap:7px;padding-top:11px;border-top:1px solid #b997d42b;color:#d9cbe1;font-size:.95rem}
 #plans .trial-conditions strong{color:#f0e6f5;font-weight:670}
 #plans .trial-command{white-space:nowrap;color:#ebc7fa;font-weight:680}
-#plans .plan-minimum{max-width:53rem;margin:9px 0 0;padding-inline:3px;color:#bfb0ca;font-size:.9rem;line-height:1.5}
-@media(max-width:670px){
- #plans .plans-list{grid-template-columns:1fr;gap:9px}
- #plans .plan-row{grid-template-columns:36px minmax(0,1fr);grid-template-rows:auto auto auto;column-gap:12px;padding:12px 14px 14px}
- #plans .plan-icon{grid-row:1/3}
- #plans :is(.plan-row h3,.plan-price,.plan-features){grid-column:2}
+#plans .plan-minimum{max-width:53rem;margin:12px 0 0;padding-inline:4px;color:#bfb0ca;font-size:.9rem;line-height:1.5}
+@container arsa-pricing (max-width: 41rem){
+ #plans .plans-list{grid-template-columns:1fr;gap:12px}
+ #plans .plan-row{
+  grid-template-columns:36px minmax(0,1fr);grid-template-rows:auto auto auto;column-gap:13px;
+  padding:16px 18px 17px
+ }
+ #plans .plan-icon{grid-row:1/3;align-self:center}
+ #plans :is(.plan-row h3,.plan-price){grid-column:2}
+ #plans .plan-features{grid-column:1/-1;margin-top:4px}
 }
-@media(max-width:360px){
- #plans .plan-trial{grid-template-areas:"mark title title" "rules rules rules"}
+@container arsa-pricing (max-width: 21rem){
+ #plans .trial-head{justify-content:flex-start}
 }
 /* During the first paint, reveal the linked chapter rather than the whole guide. */
 html[data-chapter-boot] .guide-reading .article-body section[data-search]{display:none}

@@ -278,7 +278,7 @@ cmd &quot;score&quot; {
  </section>
  <section id="faq" data-search="error faq unknown import not responding support troubleshooting">
   <div class="section-label">HELP</div><h2>FAQ</h2>
-  <details><summary>Why isn’t my command responding?</summary><p>Check that the supergroup is registered, the bot can see the message and the person running the command has permission. For ASL, also check the plan and confirm the command is listed under <code>/asl list</code>.</p></details>
+  <details><summary>Why is the bot silent or slow to reply?</summary><p>Silence does not always mean the bot has stopped. Automoderation may act without posting in the group, and command replies can arrive later when the bot is busy.</p><p>Drivers distribute tasks across groups of workers. Moderation and reply delivery run separately, so a late reply does not by itself stop processing.</p><p>Check that the supergroup is registered, the bot can see the message and the person running the command has permission. For ASL, also check the plan and confirm the command is listed under <code>/asl list</code>.</p></details>
   <details><summary>What does “unknown import” mean?</summary><p>Check the name and whether your build supports it. Available examples include <code>rng</code>, <code>api</code>, <code>db</code>. The <code>import db wallet;</code> form requires a registered QSL schema named <code>wallet</code>.</p></details>
   <details><summary>Can ASL read another player’s wallet?</summary><p>No. Storage in this example belongs to the current user in the current group.</p></details>
  </section>

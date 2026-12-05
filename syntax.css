@@ -5,6 +5,9 @@
 .sx-string{color:#b9dfac}
 .sx-comment{color:#9caaba}
 .sx-op,.sx-command{color:#c3d4f9}
+.sx-register{color:#d7bef4}
+.sx-target{color:#98d4ee}
+.sx-alias{color:#e4b5d1}
 .sx-schema{color:#edc0a4}
 .sx-mark{color:#bac3d2}
 .guide-page .guide-reading :is(.code-box,.studio) pre{

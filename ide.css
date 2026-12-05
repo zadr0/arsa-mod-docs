@@ -1,0 +1,44 @@
+
+.wrap{width:min(100% - 3rem,81rem)}
+.intro{padding-top:2.1rem}
+.intro .ide-status{display:flex;flex-wrap:wrap;gap:.42rem;margin:.9rem 0 0;padding:0;list-style:none;font:.67rem/1.4 var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.ide-status li{color:#dfc6ee;border:1px solid #5e466d;border-radius:999px;padding:.27rem .55rem;background:#291e38}
+.workbench .split{--editor-part:62%;grid-template-columns:minmax(0,var(--editor-part)) 14px minmax(0,1fr)}
+.editor-side{border:0;min-width:0;padding-right:.65rem}
+.result-side{padding-left:.85rem}
+.ide-divider{display:grid;place-items:center;background:#1b1428;cursor:col-resize;color:#b598cd;border:1px solid #473553;border-block:0;touch-action:none;outline-offset:-3px}
+.ide-divider::after{content:"";height:2.6rem;width:3px;border-radius:999px;background:#a482c0}
+.ide-divider:focus-visible{outline:2px solid #eebcfa}
+.ide-editor-wrap{display:grid;grid-template-columns:2.85rem minmax(0,1fr);border:1px solid #503b63;border-radius:.65rem;background:#140e20;overflow:hidden}
+.ide-editor-wrap .syntax-editor{border:0;border-radius:0;min-width:0}
+.ide-editor-wrap textarea{border-top:0;border-bottom:0;border-right:0;border-radius:0!important}
+.ide-lines{margin:0;overflow:hidden;padding:.7rem .48rem;text-align:right;font:500 .93rem/1.62 var(--mono);user-select:none;color:#a88dbc}
+.ide-lines .has-error{display:block;margin-inline:-.3rem;padding-inline:.3rem;border-radius:.24rem;color:#ffd9ea;background:#713752}
+.ide-caret{display:flex;justify-content:flex-end;padding:.34rem .12rem 0;font:.72rem/1.4 var(--mono);color:#bfa8d0}
+.ide-error-line .field-head{color:#ffc5d9}
+.ide-error-line .ide-editor-wrap{border-color:#d48da9;box-shadow:0 0 0 1px #b3567d40}
+.sandbox{margin:1.4rem 0 3.5rem;background:#1d1629;border:1px solid #4b385d;border-radius:1.1rem;overflow:hidden}
+.sandbox .intro-small{padding:1.25rem 1.35rem;border-bottom:1px solid #4b385d;background:linear-gradient(105deg,#2c2142,#1b1527 72%)}
+.sandbox .intro-small h2{font-size:1.5rem;margin:.17rem 0 .28rem;letter-spacing:-.03em}
+.sandbox p{color:var(--muted);font-size:.88rem}
+.sandbox details + details{border-top:1px solid #443352}
+.sandbox summary{display:flex;align-items:center;gap:.56rem;padding:.8rem 1.3rem;cursor:pointer;font-weight:670}
+.sandbox summary::marker,.sandbox summary::-webkit-details-marker{display:none;content:""}
+.sandbox summary::after{content:"+";margin-left:auto;color:var(--orchid);font:1.2rem var(--mono)}
+.sandbox details[open] summary::after{content:"−"}
+.sandbox summary b{font:600 .74rem var(--mono);color:#bc9bd6}
+.policy-form{padding:0 1.25rem 1.15rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.75rem}
+.policy-form .policy-tip,.policy-form .policy-controls,.policy-form .policy-result{grid-column:1/-1}
+.policy-columns-mobile{display:contents}
+.policy-form>label,.policy-columns-mobile>label{display:flex;flex-direction:column;gap:.27rem;min-width:0;color:#e2cfe9;font-size:.83rem;font-weight:650}
+.policy-form :is(input,textarea){box-sizing:border-box;width:100%;min-width:0;padding:.58rem;background:#160f20;color:var(--ink);border:1px solid #66517c;border-radius:.56rem;font:500 .85rem/1.55 var(--mono)}
+.policy-form textarea{resize:vertical;min-height:5.6rem}
+.policy-controls{display:flex;align-items:center;gap:.7rem}
+.policy-result{margin:0;border:1px solid #4a385b;border-radius:.57rem;background:#181121;padding:.65rem;color:#e4caef;max-height:17rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:.82rem/1.65 var(--mono)}
+@media(max-width:760px){.wrap{width:calc(100% - 1.35rem)}.workbench .split{grid-template-columns:minmax(0,1fr)}.ide-divider{display:none}.editor-side{border-bottom:1px solid var(--line)}.ide-lines{padding:.5rem .48rem;font-size:16px}.policy-form{grid-template-columns:minmax(0,1fr)}.policy-form :is(textarea,input){font-size:16px}.sandbox summary{padding-inline:.85rem}.policy-form,.sandbox .intro-small{padding-inline:.8rem}}
+
+.ide-lines>span{display:block}
+.policy-form select{width:100%;padding:.58rem;border:1px solid #66517c;border-radius:.56rem;background:#160f20;color:var(--ink)}
+.ide-lines{height:0;min-height:100%;white-space:pre}
+.ide-editor-wrap .syntax-editor>textarea,.ide-editor-wrap .syntax-editor>.syntax-mirror{border:0;border-left:1px solid #503b63;border-radius:0!important}
+.policy-form input:invalid{border-color:#92627f}

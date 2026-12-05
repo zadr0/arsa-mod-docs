@@ -6,6 +6,14 @@
 <title>Arsa Mod · Playground</title>
 <link rel="icon" type="image/svg+xml" href="arsa.svg">
 <link rel="stylesheet" href="playground.css">
+<link rel="stylesheet" href="ide.css">
+<link rel="stylesheet" href="workspace.css">
+<link rel="stylesheet" href="dual-workspace.css">
+<script type="module" src="example-picker.mjs"></script>
+<link rel="stylesheet" href="editor-assist.css">
+<script type="module" src="workspace.mjs"></script>
+<script type="module" src="editor-assist.mjs"></script>
+<script type="module" src="ide.mjs"></script>
 <script src="playground.js" defer></script>
 <link rel="stylesheet" href="syntax.css?v=2"><script src="syntax.js?v=3" defer></script><link rel="stylesheet" href="type.css"></head>
 <body>
@@ -19,39 +27,61 @@
 </header>
 <main class="wrap" id="lab">
   <section class="intro">
-    <p class="eyebrow">ARSA LAB / 01</p>
+    <p class="eyebrow" data-ws="eyebrow">ARSA LAB · РЕДАКТОР</p>
     <h1>Playground<span>.</span></h1>
     <p data-t="intro">Проверяй команды ASL и схемы QSL до установки в бота. Код выполняется в браузере, без отправки в Telegram.</p>
   </section>
-  <div class="workbench" id="bench">
-    <div class="lab-nav">
-      <div role="tablist" aria-label="Режим" id="modes">
-        <button type="button" role="tab" id="asl-tab" aria-selected="true" aria-controls="asl-panel" data-mode="asl"><span aria-hidden="true">{ }</span> ASL</button>
-        <button type="button" role="tab" id="qsl-tab" aria-selected="false" aria-controls="qsl-panel" tabindex="-1" data-mode="qsl"><span aria-hidden="true">▧</span> QSL</button>
-      </div>
-      <label class="examples"><span data-t="examples">Примеры</span><select id="examples"></select></label>
+  <nav class="lab-navigation" aria-label="Рабочие пространства" data-ws-aria="spaces">
+    <div role="tablist" id="modes" data-ws-aria="spaces">
+      <button type="button" role="tab" id="asl-tab" aria-selected="true" aria-controls="lab-surface" data-mode="asl"><span aria-hidden="true">{ }</span> ASL</button>
+      <button type="button" role="tab" id="qsl-tab" aria-selected="false" aria-controls="lab-surface" tabindex="-1" data-mode="qsl"><span aria-hidden="true">▤</span> QSL</button>
+      <button type="button" role="tab" id="both-tab" aria-selected="false" aria-controls="lab-surface" tabindex="-1" data-mode="both"><span aria-hidden="true">◫</span> ASL + QSL</button>
+      <button type="button" role="tab" id="rules-tab" aria-selected="false" aria-controls="rule-bench" tabindex="-1" data-mode="rules"><span aria-hidden="true">◆</span> <b data-ws="rules">Правила</b></button>
     </div>
-    <div class="split">
-      <div class="editor-side">
-        <div role="tabpanel" aria-labelledby="asl-tab" id="asl-panel">
+  </nav>
+  <div role="tabpanel" aria-labelledby="asl-tab" id="lab-surface">
+  <div class="workbench" id="bench">
+    <div class="workspace-toolbar">
+      <div class="workspace-scene"><span class="workspace-icon" aria-hidden="true"></span><div><h2 id="workspace-name">Редактор ASL</h2><p id="workspace-hint">Команда, аргументы и фактический результат выполнения.</p></div></div>
+      <div class="workspace-tools">
+        <div class="examples example-picker">
+          <span id="examples-label" data-t="examples">Примеры</span>
+          <select id="examples" hidden tabindex="-1" aria-hidden="true"></select>
+          <button type="button" id="examples-button" aria-haspopup="listbox" aria-expanded="false" aria-controls="examples-list" aria-labelledby="examples-label examples-current">
+            <span id="examples-current">Выбрать пример</span><svg viewBox="0 0 16 16" width="15" height="15" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div id="examples-list" role="listbox" tabindex="-1" aria-labelledby="examples-label" hidden></div>
+        </div>
+        <div class="workspace-execute"><button type="button" disabled id="run" class="run" data-t="run">Запустить</button><button type="button" id="validate-both" class="quiet" hidden disabled>Проверить QSL</button><kbd aria-label="Ctrl or Command plus Enter"><span id="modifier">Ctrl</span> Enter</kbd></div>
+        <button type="button" class="quiet layout-reset" id="layout-reset" data-ws-title="reset"><span aria-hidden="true">↺</span> <span data-ws="reset">Сбросить панели</span></button>
+      </div>
+    </div>
+    <div class="split" id="workspace-grid">
+      <div class="editor-side dock-pane" id="editor-pane" data-pane="editor" data-slot="left">
+        <header class="dock-heading"><span class="dock-handle" data-grip title="Перетащить панель" aria-hidden="true">⠿</span><h3 data-ws="editor">Редактор</h3><button class="dock-move" type="button" data-move-pane="editor" data-ws-title="move"><span aria-hidden="true">⇄</span></button></header>
+        <div class="source-editors">
+        <div id="asl-panel">
           <label for="asl-source" class="field-head"><span data-t="command">Код команды</span><code>command.asl</code></label>
-          <div class="syntax-editor"><pre class="syntax-mirror" aria-hidden="true"></pre><textarea id="asl-source" data-syntax="asl" rows="10" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" maxlength="8192"></textarea></div>
+          <div class="ide-editor-wrap"><pre class="ide-lines" id="asl-lines" aria-hidden="true"></pre><div class="syntax-editor"><pre class="syntax-mirror" aria-hidden="true"></pre><textarea id="asl-source" data-syntax="asl" rows="10" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" maxlength="8192"></textarea></div></div>
+          <span id="asl-caret" class="ide-caret" aria-hidden="true"></span>
           <label for="asl-args" class="field-head arguments"><span data-t="args">Аргументы вызова</span><code>/command …</code></label>
           <input id="asl-args" type="text" autocomplete="off" spellcheck="false" maxlength="4096" placeholder="/mul 6 7">
           <label class="schema-check"><input type="checkbox" id="use-schema"><span data-t="attach">Подключить схему из вкладки QSL</span></label>
         </div>
-        <div role="tabpanel" aria-labelledby="qsl-tab" id="qsl-panel" hidden>
+        <div id="qsl-panel" hidden>
           <label for="qsl-source" class="field-head"><span data-t="schema">Код схемы</span><code>schema.qsl</code></label>
-          <div class="syntax-editor"><pre class="syntax-mirror" aria-hidden="true"></pre><textarea id="qsl-source" data-syntax="qsl" rows="10" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" maxlength="8192"></textarea></div>
+          <div class="ide-editor-wrap"><pre class="ide-lines" id="qsl-lines" aria-hidden="true"></pre><div class="syntax-editor"><pre class="syntax-mirror" aria-hidden="true"></pre><textarea id="qsl-source" data-syntax="qsl" rows="10" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" maxlength="8192"></textarea></div></div>
+          <span id="qsl-caret" class="ide-caret" aria-hidden="true"></span>
           <p class="hint" data-t="schemaHint">Проверка использует ограничения схем ASL. Эту схему можно подключить на вкладке ASL.</p>
         </div>
-        <div class="actions">
-          <button type="button" disabled id="run" class="run" data-t="run">Запустить</button><kbd aria-label="Ctrl or Command plus Enter"><span id="modifier">Ctrl</span> Enter</kbd>
+        </div>
+        <div class="actions" id="editor-actions">
           <button type="button" class="quiet reset" disabled id="reset" data-t="reset">Сбросить данные</button>
         </div>
       </div>
-      <section class="result-side" aria-labelledby="results-title">
-        <header class="result-head"><h2 id="results-title" data-t="output">Результат</h2><span class="state" id="state">Ожидание</span></header>
+      <div id="ide-divider" class="ide-divider" role="separator" aria-orientation="vertical" tabindex="0" aria-valuemin="30" aria-valuemax="74" aria-valuenow="62" aria-controls="editor-pane"></div>
+      <section class="result-side dock-pane" aria-labelledby="results-title" data-pane="result" data-slot="right">
+        <header class="dock-heading"><span class="dock-handle" data-grip title="Перетащить панель" aria-hidden="true">⠿</span><h3 id="results-title" data-t="output">Результат</h3><span class="state" id="state">Ожидание</span><button class="dock-move" type="button" data-move-pane="result" data-ws-title="move"><span aria-hidden="true">⇄</span></button></header>
         <div id="live" role="status" aria-live="polite"><p id="message" data-t="empty">Запусти пример или напиши свой код.</p></div>
         <pre id="returned" hidden tabindex="0"></pre>
         <div id="fields-wrap" hidden>
@@ -62,9 +92,49 @@
         </div>
         <button type="button" class="quiet" id="locate" data-t="locate" hidden>Показать в редакторе</button>
       </section>
+      <section class="trace-side dock-pane" aria-labelledby="trace-title" data-pane="trace" data-slot="bottom">
+        <header class="dock-heading"><span class="dock-handle" data-grip title="Перетащить панель" aria-hidden="true">⠿</span><h3 id="trace-title" data-ws="trace">Трассировка</h3><span id="trace-count" class="trace-badge" hidden></span><button class="dock-move" type="button" data-move-pane="trace" data-ws-title="move"><span aria-hidden="true">⇄</span></button></header>
+        <div class="trace-body"><p id="trace-empty" data-ws="traceEmpty">Запусти проверку, чтобы увидеть шаги движка.</p><ol id="trace-rows" class="trace-rows"></ol></div>
+      </section>
     </div>
     <footer class="workbench-foot"><span class="privacy-icon" aria-hidden="true">◌</span><p data-t="limits">Контекст чата тестовый, данные живут только в этой вкладке. Права Telegram здесь не проверяются; сообщение движка может быть на русском.</p></footer>
   </div>
+  </div>
+
+<section class="sandbox" id="rule-bench" role="tabpanel" aria-labelledby="rules-tab" hidden>
+<header class="intro-small"><p class="eyebrow">ARSA LAB / 02 <span data-ide="4">Локальная модель</span></p><h2 id="rules-title" data-ide="3">Проверка правил</h2><p data-ide="5">Локальная модель, без сетевых запросов.</p></header>
+<details open><summary><b aria-hidden="true">01</b><span data-ide="6">Антифлуд</span></summary>
+<form class="policy-form" id="test-flood">
+  <p class="policy-tip" data-ide="13">По событию на строку. Формат: секунда, пробел, имя.</p>
+  <label><span data-ide="10">Лимит сообщений</span><input name="limit" type="number" min="1" max="100" value="3" required></label>
+  <label><span data-ide="11">Окно, с</span><input name="window" type="number" min=".1" max="3600" step=".1" value="5" required></label>
+  <label class="policy-tip"><span data-ide="12">События</span><textarea name="events" maxlength="4096" spellcheck="false" required>0 alex
+1 mira
+2 alex
+3 alex
+4 alex
+9 alex</textarea></label>
+  <div class="policy-controls"><button class="run" data-ide="9">Тестировать</button></div>
+  <output class="policy-result" aria-live="polite" hidden></output></form></details>
+<details><summary><b aria-hidden="true">02</b><span data-ide="7">Слова и фразы</span></summary>
+<form class="policy-form" id="test-words">
+  <p class="policy-tip" data-ide="16">Проверка целых слов без учёта регистра.</p>
+  <label><span data-ide="14">Слова и фразы</span><textarea name="phrases" maxlength="4096" spellcheck="false" required>red fox
+pine</textarea></label>
+  <label><span data-ide="15">Текст сообщения</span><textarea name="message" maxlength="4096" spellcheck="false" required>The red fox passed an alpine cottage.</textarea></label>
+  <div class="policy-controls"><button class="run" data-ide="9">Тестировать</button></div>
+  <output class="policy-result" aria-live="polite" hidden></output></form></details>
+<details><summary><b aria-hidden="true">03</b><span data-ide="8">Regexp для ссылок</span></summary>
+<form class="policy-form" id="test-regex">
+  <p class="policy-tip" data-ide="22">Проверка без открытия ссылок. Синтаксис браузера может отличаться от синтаксиса бота.</p>
+  <label><span data-ide="17">Шаблон</span><input name="pattern" maxlength="256" value="(^|\.)example\.org$" spellcheck="false" required></label>
+  <label><span data-ide="18">Цель проверки</span><select name="target"><option value="host" data-ide="19">Имя хоста</option><option value="url" data-ide="20">Полный URL</option></select></label>
+  <label class="policy-tip"><span data-ide="21">HTTP(S)-ссылки</span><textarea name="urls" maxlength="8192" spellcheck="false" required>https://docs.example.org/guide
+https://example.com/about</textarea></label>
+  <div class="policy-controls"><button class="run" data-ide="9">Тестировать</button></div>
+  <output class="policy-result" aria-live="polite" hidden></output></form></details>
+</section>
+
   <noscript><p>Playground requires JavaScript and WebAssembly.</p></noscript>
 </main>
 </body>

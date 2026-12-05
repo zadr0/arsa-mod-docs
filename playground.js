@@ -52,16 +52,24 @@ const [aslSource,qslSource,args,useSchema,runButton,resetButton,exampleSelect] =
 const [state,message,returned,fields,fieldsWrap,locate] = ['state','message','returned','fields','fields-wrap','locate'].map($);
 const engineStatus = $('engine-status'), engineLight = $('engine-light');
 const encoder = new TextEncoder(), decoder = new TextDecoder();
-let engine, mode = 'asl', locationHint;
+let engine, mode = 'asl', locationHint, exampleSchema = null;
+const outputs = new Map();
 
 function populateExamples() {
  const options = new DocumentFragment();
  const placeholder = document.createElement('option');
  placeholder.value = ''; placeholder.textContent = t('choice'); options.append(placeholder);
- for (const key of Object.keys(presets[mode])) {
-  const option = document.createElement('option'); option.value = key; option.textContent = t(key); options.append(option);
+ for (const language of mode === 'both' ? ['asl','qsl'] : [mode]) {
+  const group = mode === 'both' ? document.createElement('optgroup') : options;
+  if (mode === 'both') group.label = language.toUpperCase();
+  for (const key of Object.keys(presets[language])) {
+   const option = document.createElement('option'); option.value = mode === 'both' ? language+':'+key : key;
+   option.textContent = t(key); group.append(option);
+  }
+  if (mode === 'both') options.append(group);
  }
  exampleSelect.replaceChildren(options);
+ document.dispatchEvent(new Event('arsa:examples'));
 }
 
 function resetOutput() {
@@ -72,34 +80,80 @@ function resetOutput() {
  fieldsWrap.hidden = true;
  locate.hidden = true;
  locationHint = null;
+ document.dispatchEvent(new CustomEvent('arsa:diagnostic',{detail:null}));
+ document.dispatchEvent(new CustomEvent('arsa:trace',{detail:null}));
 }
 
-function tab(next, focus = false, retain = false) {
- if (next !== 'asl' && next !== 'qsl') return;
+const modes = ['asl','qsl','both','rules'];
+const dualAction = {
+ ru:['Запустить ASL','Проверить QSL','Использовать открытую схему QSL при запуске ASL'],
+ en:['Run ASL','Check QSL','Use the open QSL schema when running ASL'],
+ es:['Ejecutar ASL','Validar QSL','Usar el esquema QSL abierto al ejecutar ASL'],
+ de:['ASL ausführen','QSL prüfen','Das offene QSL-Schema beim Ausführen von ASL verwenden'],
+ fr:['Exécuter ASL','Valider QSL','Utiliser le schéma QSL ouvert lors de l’exécution ASL'],
+ 'pt-br':['Executar ASL','Validar QSL','Usar o esquema QSL aberto ao executar ASL']
+}[lang];
+const validateBoth = $('validate-both');
+function tab(next, focus = false, retain = false, reflect = true) {
+ if (!modes.includes(next)) return;
  mode = next;
- for (const name of ['asl','qsl']) {
+ for (const name of modes) {
   const button = $(name + '-tab');
   button.setAttribute('aria-selected', String(name === next));
   button.tabIndex = name === next ? 0 : -1;
-  $(name + '-panel').hidden = name !== next;
+  if (name==='asl'||name==='qsl') $(name+'-panel').hidden = next!=='both' && name!==next;
  }
- runButton.textContent = t(mode === 'asl' ? 'run' : 'validate');
- populateExamples();
- document.dispatchEvent(new Event("arsa:refresh-syntax"));
- if (!retain) resetOutput();
+ $('lab-surface').hidden = mode === 'rules';
+ $('rule-bench').hidden = mode !== 'rules';
+ if (mode !== 'rules') {
+  $('lab-surface').setAttribute('aria-labelledby', mode + '-tab');
+  $('lab-surface').dataset.mode = mode;
+  runButton.textContent = mode === 'both' ? dualAction[0] : t(mode === 'asl' ? 'run' : 'validate');
+  validateBoth.textContent = dualAction[1];
+  validateBoth.hidden = mode !== 'both';
+  resetButton.hidden = mode === 'qsl';
+  $('editor-actions').hidden = mode === 'qsl';
+  schemaLabel();
+  document.querySelector('[data-t="schemaHint"]').textContent = mode === 'both' ? dualAction[2] + '.' : t('schemaHint');
+  populateExamples();
+  if (!retain) {
+   const result = outputs.get(mode);
+   if (result) showResult(result); else resetOutput();
+  }
+  document.dispatchEvent(new Event('arsa:refresh-syntax'));
+ }
+ document.dispatchEvent(new CustomEvent('arsa:mode',{detail:mode}));
+ if (reflect) {
+  const url = new URL(location.href);
+  url.searchParams.set('mode',mode);
+  history.replaceState(null,'',url);
+ }
  if (focus) $(mode + '-tab').focus();
 }
 
-function applyExample(key) {
- if (!key || !Object.hasOwn(presets[mode], key)) return;
- if (mode === 'qsl') {
+function schemaLabel() {
+ const Demo = {ru:'Используется схема примера. Переключи флажок для своей QSL-схемы.',en:'Using the example schema. Toggle the checkbox to use your QSL draft.',es:'Se usa el esquema del ejemplo. Cambia la casilla para usar tu borrador.',de:'Das Beispiel verwendet sein eigenes Schema. Umschalten, um den QSL-Entwurf zu nutzen.',fr:'Le schéma de l’exemple est actif. Basculez la case pour utiliser votre brouillon QSL.','pt-br':'Esquema do exemplo ativo. Alterne a caixa para usar seu rascunho QSL.'};
+ const hint = document.querySelector('[data-t="attach"]');
+ hint.textContent = mode === 'both' ? dualAction[2] : exampleSchema ? Demo[lang] : t('attach');
+}
+
+function applyExample(value) {
+ const [language,key] = mode === 'both' ? value.split(':',2) : [mode,value];
+ if (!key || !presets[language] || !Object.hasOwn(presets[language], key)) return;
+ outputs.delete(mode);
+ outputs.delete('both');
+ outputs.delete(language);
+ if (language === 'qsl') {
+  if(useSchema.checked && !exampleSchema) outputs.delete('asl');
   qslSource.value = presets.qsl[key];
  } else {
   [aslSource.value,args.value,useSchema.checked] = presets.asl[key];
-  if (useSchema.checked) qslSource.value = wallet;
+  exampleSchema = useSchema.checked ? wallet : null;
+  schemaLabel();
  }
- document.dispatchEvent(new Event("arsa:refresh-syntax"));
- exampleSelect.value = key;
+ document.dispatchEvent(new Event('arsa:refresh-syntax'));
+ exampleSelect.value = value;
+ document.dispatchEvent(new Event('arsa:examples-selection'));
  resetOutput();
 }
 
@@ -115,6 +169,7 @@ function call(payload) {
 
 function showResult(result) {
  resetOutput();
+ document.dispatchEvent(new CustomEvent('arsa:trace',{detail:result}));
  state.classList.add(result.ok ? 'good' : 'bad');
  state.textContent = t(result.ok ? 'ok' : 'invalid');
  if (!result.ok) {
@@ -125,6 +180,7 @@ function showResult(result) {
    const lines = prefix.split('\n');
    position = ' · ' + labels.line + ' ' + lines.length + ', ' + labels.column + ' ' + (Array.from(lines.at(-1)).length + 1) + ' (' + labels.byte + ' ' + result.byte + ')';
    locationHint = {editor:source, index:prefix.length};
+   document.dispatchEvent(new CustomEvent('arsa:diagnostic',{detail:{editor:source,line:lines.length}}));
    locate.hidden = false;
   }
   message.textContent = t(phase[result.phase] ?? 'runtimeError') + position;
@@ -154,12 +210,16 @@ function showResult(result) {
 }
 
 function execute(requested = mode) {
- if (!engine) return;
+ if (!engine || mode === 'rules') return;
  try {
-  if (requested === 'reset') showResult(call({mode:'reset'}));
-  else if (requested === 'qsl') showResult(call({mode:'schema',schema:qslSource.value}));
-  else showResult(call({mode:'run',source:aslSource.value,args:args.value,schema:useSchema.checked ? qslSource.value : ''}));
+  const request = requested === 'reset' ? {mode:'reset'} : requested === 'qsl'
+   ? {mode:'schema',schema:qslSource.value}
+   : {mode:'run',source:aslSource.value,args:args.value,schema:useSchema.checked ? (mode === 'both' ? qslSource.value : (exampleSchema ?? qslSource.value)) : ''};
+  const result = call({...request,trace:requested !== 'reset'});
+  outputs.set(mode,result);
+  showResult(result);
  } catch {
+  outputs.delete(mode);
   resetOutput();
   state.classList.add('bad');
   state.textContent = t('invalid');
@@ -170,33 +230,42 @@ function execute(requested = mode) {
 for (const button of document.querySelectorAll('[data-mode]')) {
  button.addEventListener('click', () => tab(button.dataset.mode));
  button.addEventListener('keydown', (e) => {
-  if (['ArrowLeft','ArrowRight','Home','End'].includes(e.key)) {
-   e.preventDefault();
-   tab(e.key === 'Home' ? 'asl' : e.key === 'End' ? 'qsl' : mode === 'asl' ? 'qsl' : 'asl',true);
-  }
+  if (!['ArrowLeft','ArrowRight','Home','End'].includes(e.key)) return;
+  e.preventDefault();
+  const offset = e.key === 'ArrowRight' ? 1 : modes.length - 1;
+  tab(e.key === 'Home' ? modes[0] : e.key === 'End' ? modes.at(-1)
+   : modes[(modes.indexOf(button.dataset.mode) + offset) % modes.length],true);
  });
 }
 exampleSelect.addEventListener('change', () => applyExample(exampleSelect.value));
 runButton.addEventListener('click', () => execute());
 resetButton.addEventListener('click', () => execute('reset'));
+validateBoth.addEventListener('click',()=>execute('qsl'));
 locate.addEventListener('click', () => {
  if (!locationHint) return;
  const {editor,index} = locationHint;
- if (editor === qslSource && mode !== 'qsl') tab('qsl',false,true);
- if (editor === aslSource && mode !== 'asl') tab('asl',false,true);
+ if (editor === qslSource && mode !== 'qsl' && mode !== 'both') tab('qsl',false,true);
+ if (editor === aslSource && mode !== 'asl' && mode !== 'both') tab('asl',false,true);
  editor.focus();
  editor.setSelectionRange(index, Math.min(index + 1, editor.value.length));
 });
 document.addEventListener('keydown', (e) => {
- if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && engine) { e.preventDefault(); execute(); }
+ if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && !e.defaultPrevented && engine && mode !== 'rules' && !e.target.closest('.sandbox')) { e.preventDefault(); execute(mode === 'both' && e.target === qslSource ? 'qsl' : mode); }
 });
-for (const input of [aslSource,args,qslSource]) input.addEventListener('input', () => { exampleSelect.value = ''; });
+for (const input of [aslSource,args,qslSource,useSchema]) input.addEventListener('input', () => {
+ if (input === useSchema) { exampleSchema = null; schemaLabel(); }
+ const affected = input === qslSource ? 'qsl' : 'asl';
+ outputs.delete(affected);
+ outputs.delete('both');
+ if (affected === 'qsl' && useSchema.checked && !exampleSchema) outputs.delete('asl');
+ if (mode === affected || mode === 'both') { exampleSelect.value = ''; document.dispatchEvent(new Event('arsa:examples-selection')); resetOutput(); }
+});
 
 qslSource.value = wallet;
 const initialMode = new URLSearchParams(location.search).get('mode');
-tab('asl');
+tab('asl',false,false,false);
 applyExample('multiply');
-if (initialMode === 'qsl') tab('qsl');
+if (initialMode === 'qsl' || initialMode === 'rules' || initialMode === 'both') tab(initialMode,false,false,false);
 (async () => {
  try {
   const response = await fetch('playground.wasm');
@@ -206,7 +275,7 @@ if (initialMode === 'qsl') tab('qsl');
   engine.arsa_seed(crypto.getRandomValues(new Uint32Array(1))[0]);
   engineStatus.textContent = t('ready');
   engineLight.classList.add('ready');
-  runButton.disabled = false; resetButton.disabled = false;
+  runButton.disabled = false; resetButton.disabled = false; validateBoth.disabled = false;
  } catch {
   engine = undefined;
   engineStatus.textContent = t('failed');

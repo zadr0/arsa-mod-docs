@@ -1,0 +1,39 @@
+/* Keep scrolling calm without hiding the page or editor affordance. */
+:root{scrollbar-color:#725d87 #181222;scrollbar-width:thin}
+#lab :where(textarea, .syntax-mirror, .trace-rows, .table-clip, .policy-result, #examples-list, .editor-assist-list){
+ scrollbar-color:#745e8a #1b1426;scrollbar-width:thin
+}
+html::-webkit-scrollbar,#lab ::-webkit-scrollbar{width:9px;height:9px}
+html::-webkit-scrollbar-track,#lab ::-webkit-scrollbar-track{background:#181222;border-radius:20px}
+html::-webkit-scrollbar-thumb,#lab ::-webkit-scrollbar-thumb{background:#745e8a;border:2px solid #181222;border-radius:20px}
+html::-webkit-scrollbar-thumb:hover,#lab ::-webkit-scrollbar-thumb:hover{background:#a68bbd}
+html::-webkit-scrollbar-corner,#lab ::-webkit-scrollbar-corner{background:#181222}
+@media(forced-colors:active){:root,#lab *{scrollbar-color:auto}}
+
+.workspace-toolbar{position:relative;z-index:4}
+.example-picker{position:relative;min-width:0}
+#examples-button{display:flex;gap:.55rem;align-items:center;justify-content:space-between;background:#2b2038;color:#f1e3f5;border:1px solid #655075;border-radius:.68rem;font:650 .79rem var(--sans);min-height:2.04rem;max-width:14rem;padding:.31rem .53rem .31rem .67rem;text-align:start}
+#examples-button span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#examples-button svg{flex:none;color:#cfaddf}
+#examples-button[aria-expanded=true]{border-color:#b38bc8;background:#3b294c}
+#examples-button[aria-expanded=true] svg{transform:rotate(180deg)}
+#examples-list{position:absolute;z-index:10;inset-inline-end:0;top:calc(100% + .36rem);width:max-content;min-width:max(100%,12rem);max-width:min(17rem,calc(100vw - 1.5rem));max-height:min(20rem,55vh);overflow:auto;overscroll-behavior:contain;border-radius:.9rem;padding:.32rem;background:#251a32;border:1px solid #745887;box-shadow:0 14px 34px #0a060ed1;outline:none}
+#examples-list .examples-group{padding:.35rem .46rem .18rem;font:700 .63rem/1.35 var(--mono);letter-spacing:.08em;color:#ccb0dd}
+#examples-list [role=group]+[role=group]{border-top:1px solid #54405e;margin-top:.3rem;padding-top:.24rem}
+#examples-list [role=option]{border-radius:.53rem;color:#efe4f3;font:600 .79rem/1.4 var(--sans);padding:.49rem 1.9rem .49rem .65rem;min-height:2.08rem;position:relative;cursor:pointer}
+#examples-list [role=option].is-active{background:#48315c;color:#fff}
+#examples-list [role=option][aria-selected=true]::after{content:"✓";position:absolute;right:.62rem;color:#d5bbe9;font-weight:750}
+#validate-both{white-space:nowrap}
+#lab-surface[data-mode=both] .source-editors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.73rem;container-type:inline-size}
+#lab-surface[data-mode=both] .source-editors>div{min-width:0;border:1px solid #493954;border-radius:.72rem;padding:.56rem;background:#191321}
+#lab-surface[data-mode=both] .source-editors .field-head{font-size:.76rem}
+#lab-surface[data-mode=both] .source-editors .field-head code{font-size:.62rem}
+#lab-surface[data-mode=both] .source-editors textarea{min-height:14rem}
+#lab-surface[data-mode=both] .workspace-execute kbd{display:none}
+@container (max-width:36rem){#lab-surface[data-mode=both] .source-editors>div{grid-column:1/-1}}
+@media(max-width:760px){
+ #examples-button{max-width:10.6rem}
+ #examples-list{inset-inline-end:auto;inset-inline-start:0}
+ #lab-surface[data-mode=both] .source-editors{grid-template-columns:minmax(0,1fr)}
+ #lab-surface[data-mode=both] .source-editors textarea{min-height:11rem}
+}

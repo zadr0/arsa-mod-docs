@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#110b1c">
 <link rel="icon" type="image/svg+xml" href="arsa.svg">
 <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="glass.css"><link rel="stylesheet" href="reading.css"><link rel="stylesheet" href="identity.css"><script src="app.js" defer></script><script src="studio.js" defer></script>
-<link rel="stylesheet" href="pricing.css"><link rel="stylesheet" href="reference.css"><link rel="stylesheet" href="syntax.css?v=2"><script src="syntax.js?v=4" defer></script><link rel="stylesheet" href="guide-depth.css"><link rel="stylesheet" href="runtime-faq.css?v=2"><link rel="alternate" hreflang="ru" href="docs.html"><link rel="alternate" hreflang="en" href="docs-en.html"><link rel="alternate" hreflang="es" href="docs-es.html"><link rel="alternate" hreflang="de" href="docs-de.html"><link rel="alternate" hreflang="fr" href="docs-fr.html"><link rel="alternate" hreflang="pt-BR" href="docs-pt-br.html"><link rel="stylesheet" href="welcome.css"><script src="guide-boot.js"></script><script src="guide-flow.js" defer></script><link rel="stylesheet" href="type.css"><link rel="stylesheet" href="demo.css"><script src="demo.js" defer></script><link rel="stylesheet" href="engine.css"><link rel="stylesheet" href="engine-circuit.css"><script src="engine-circuit.js" defer></script>
+<link rel="stylesheet" href="pricing.css"><link rel="stylesheet" href="reference.css"><link rel="stylesheet" href="syntax.css?v=2"><script src="syntax.js?v=4" defer></script><link rel="stylesheet" href="guide-depth.css"><link rel="stylesheet" href="runtime-faq.css?v=2"><link rel="alternate" hreflang="ru" href="docs.html"><link rel="alternate" hreflang="en" href="docs-en.html"><link rel="alternate" hreflang="es" href="docs-es.html"><link rel="alternate" hreflang="de" href="docs-de.html"><link rel="alternate" hreflang="fr" href="docs-fr.html"><link rel="alternate" hreflang="pt-BR" href="docs-pt-br.html"><link rel="stylesheet" href="welcome.css"><script src="guide-boot.js"></script><script src="guide-flow.js" defer></script><link rel="stylesheet" href="type.css"><link rel="stylesheet" href="demo.css"><script src="demo.js" defer></script><link rel="stylesheet" href="engine.css"><link rel="stylesheet" href="engine-circuit.css?v=open-glass"><script src="engine-circuit.js" defer></script>
 </head>
 <body class="guide-page" data-flow="{&quot;previous&quot;: &quot;Vorheriger Abschnitt&quot;, &quot;next&quot;: &quot;Nächster Abschnitt&quot;, &quot;toc&quot;: &quot;Auf dieser Seite&quot;}" data-local="{&quot;copy&quot;: &quot;Kopieren&quot;, &quot;closeMenu&quot;: &quot;Menü schließen&quot;, &quot;openMenu&quot;: &quot;Menü öffnen&quot;, &quot;noResults&quot;: &quot;Keine Treffer. Suche nach einem Abschnitt oder Befehl.&quot;, &quot;copied&quot;: &quot;Kopiert&quot;, &quot;select&quot;: &quot;Text ausgewählt. Drücke Strg+C oder ⌘C.&quot;, &quot;schema&quot;: &quot;QSL-SCHEMA&quot;, &quot;unavailable&quot;: &quot;Die Befehle konnten nicht geladen werden. Lade die Datei oben herunter.&quot;}">
 <a class="skip" href="#main">Zum Inhalt springen</a>
@@ -167,6 +167,7 @@
  </section>
  <section id="plans" data-search="tarife kostenlos default plus ultra preise sterne limits statistik abo">
   <div class="section-label">LEITFADEN</div><h2>Tarife</h2>
+  <aside class="plan-trial" id="purchase-pause" aria-labelledby="purchase-pause-title"><img class="trial-icon" src="plan-clock.svg" width="28" height="28" alt=""><div class="trial-head"><h3 id="purchase-pause-title">Abo-Käufe pausieren</h3></div><div class="trial-conditions"><p>Neue Käufe, die kostenpflichtige Testphase und die Bezahlung bereits ausgestellter Rechnungen sind vorübergehend nicht möglich. Bestehende Abos bleiben bis zum Ablauf aktiv. Nur der Betreiber kann Plus und Ultra manuell freischalten.</p></div></aside>
   <ul class="plans-list" role="list">
         <li class="plan-row">
           <img class="plan-icon" src="plan-base.svg" alt="" width="36" height="36">
@@ -177,17 +178,16 @@
         <li class="plan-row">
           <img class="plan-icon" src="plan-shield.svg" alt="" width="36" height="36">
           <h3>Plus</h3>
-          <p class="plan-price"><span class="plan-amount"><strong>300</strong><svg class="ars-star" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.8 6.1 6.7.8-4.9 4.5 1.3 6.6-5.9-3.3-5.9 3.3 1.3-6.6-4.9-4.5 6.7-.8L12 2Z"/><path class="ars-star-fold" d="m12 3.5.3 9.8 7.8-3.7-5.7-.7L12 3.5Z"/></svg><span class="visually-hidden"> Telegram Stars</span></span><span class="plan-period">pro 30 Tage</span></p>
+          <p class="plan-price">Manuelle Freischaltung</p>
           <ul class="plan-features" role="list"><li>24-Stunden-Statistiken</li><li>Buchhaltung</li><li>Meldungen</li><li>Hooks</li><li>Bis zu 25 ASL-Befehle</li></ul>
         </li>
         <li class="plan-row">
           <img class="plan-icon" src="plan-bolt.svg" alt="" width="36" height="36">
           <h3>Ultra</h3>
-          <p class="plan-price"><span class="plan-amount"><strong>999</strong><svg class="ars-star" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.8 6.1 6.7.8-4.9 4.5 1.3 6.6-5.9-3.3-5.9 3.3 1.3-6.6-4.9-4.5 6.7-.8L12 2Z"/><path class="ars-star-fold" d="m12 3.5.3 9.8 7.8-3.7-5.7-.7L12 3.5Z"/></svg><span class="visually-hidden"> Telegram Stars</span></span><span class="plan-period">pro 30 Tage</span></p>
+          <p class="plan-price">Manuelle Freischaltung</p>
           <ul class="plan-features" role="list"><li>Alles aus Plus</li><li>Datenbank für gesperrte Inhalte</li><li>Speicherung für bis zu einen Monat</li><li>Bis zu 50 ASL-Befehle</li></ul>
         </li>
       </ul>
-  <aside class="plan-trial" aria-labelledby="plan-trial-heading"><img class="trial-icon" src="plan-clock.svg" width="28" height="28" alt=""><div class="trial-head"><h3 id="plan-trial-heading">Testzugang</h3><p class="trial-price"><span class="plan-amount"><strong>1</strong><svg class="ars-star" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.8 6.1 6.7.8-4.9 4.5 1.3 6.6-5.9-3.3-5.9 3.3 1.3-6.6-4.9-4.5 6.7-.8L12 2Z"/><path class="ars-star-fold" d="m12 3.5.3 9.8 7.8-3.7-5.7-.7L12 3.5Z"/></svg><span class="visually-hidden"> Telegram Star</span></span> <span>für 3 Tage</span></p></div><div class="trial-conditions"><p><strong>Einmal pro Gruppe und einmal pro Telegram-Konto.</strong></p><p>Der Besitzer oder ein Admin einer registrierten Gruppe nutzt <span class="trial-command">/trial</span> im privaten Chat mit dem Bot. Die Gruppe darf weder ein aktives Abo noch eine offene Rechnung für den Testzugang haben.</p></div></aside><p class="plan-minimum">Ein reguläres Plus- oder Ultra-Abo kann für mindestens 7 Tage gebucht werden.</p>
  </section>
  <section id="asl" data-search="skripte cmd select exe ret required optional plus ultra asl put list del syntax">
   <h2>Dein erster ASL-Befehl</h2>

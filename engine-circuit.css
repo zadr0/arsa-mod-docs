@@ -116,3 +116,65 @@
  #engine .cc-transport button{padding-inline:.45rem}
 }
 #engine .engine-links a svg{width:.86rem;height:.86rem;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* Open glass: no perimeter and no boxed route buttons. */
+#engine .engine-circuit{
+ border:0;border-radius:0;background:transparent;box-shadow:none;
+}
+#engine .engine-circuit::before{
+ content:"";position:absolute;z-index:-1;pointer-events:none;
+ inset:-1.3rem 0 -1.1rem;
+ background:
+  radial-gradient(ellipse 52% 48% at 26% 30%,#9460bf33,transparent 100%),
+  radial-gradient(ellipse 40% 47% at 73% 57%,#63449d28,transparent 100%);
+ animation:arsa-engine-atmosphere 16s ease-in-out infinite alternate;
+}
+@keyframes arsa-engine-atmosphere{
+ from{transform:translateY(-.6rem) scaleY(.94);opacity:.63}
+ to{transform:translateY(.7rem) scaleY(1.04);opacity:1}
+}
+#engine .cc-header{padding:.55rem 0 .74rem;border-bottom-color:#bb91d22a}
+#engine .cc-layout{padding:.64rem 0 .68rem;gap:1rem}
+#engine .cc-sidebar{padding:.17rem .55rem .22rem 0;border:0}
+#engine .cc-route-buttons{grid-auto-rows:1fr;gap:.13rem}
+#engine .cc-tab{
+ position:relative;border:0;min-height:2.65rem;padding:.37rem .42rem;
+ gap:.36rem;border-radius:.45rem;font-size:.82rem;box-shadow:none;
+}
+#engine .cc-tab small{display:none}
+#engine .cc-tab{grid-template-columns:1.13rem minmax(0,1fr)}
+#engine .cc-tab[aria-pressed=true]{
+ background:linear-gradient(90deg,#c796f02b,#b280e20b 84%,transparent);box-shadow:none;
+}
+#engine .cc-tab[aria-pressed=true]::before{
+ content:"";position:absolute;inset-block:30%;inset-inline-start:0;width:2px;
+ border-radius:2px;background:#e5bcff;box-shadow:0 0 .45rem #c797f077;
+}
+#engine .cc-tab:not([aria-pressed=true]):hover{background:#c99af218}
+#engine .cc-legend{border-top-color:#bb91d224}
+#engine .cc-choice{border-color:transparent;background:transparent;min-height:2rem}
+#engine .cc-choice[aria-pressed=true]{background:#c194e82b;border-color:#c194e82b}
+#engine .cc-choice:not([aria-pressed=true]):hover{background:#c99af218;border-color:transparent}
+#engine .cc-footer{padding:.53rem 0;border-top-color:#bb91d22a}
+@media(max-width:760px){
+ #engine .cc-layout{padding:.56rem 0;gap:.42rem}
+ #engine .cc-sidebar{padding:0}
+ #engine .cc-route-buttons{gap:.18rem}
+ #engine .cc-tab{padding:.35rem .3rem;min-height:2.75rem;border-radius:.35rem;font-size:.78rem}
+ #engine .cc-tab[aria-pressed=true]{background:linear-gradient(0deg,#c796f028,transparent)}
+ #engine .cc-tab[aria-pressed=true]::before{
+  inset-block:auto 0;inset-inline:24% 24%;width:auto;height:2px;
+ }
+}
+@media(max-width:460px){
+ #engine .cc-tab{
+  grid-template-columns:1fr;grid-template-rows:.8rem minmax(1.9em,auto);
+  justify-items:center;align-items:start;justify-content:center;text-align:center;
+  gap:.22rem;padding:.29rem .12rem .3rem;min-height:2.85rem;line-height:1.13;
+ }
+ #engine .cc-tab span{max-width:100%;font-size:.73rem}
+ #engine .cc-tab svg{width:.8rem;height:.8rem}
+}
+@media(prefers-reduced-motion:reduce){
+ #engine .engine-circuit::before{animation:none;opacity:.8}
+}

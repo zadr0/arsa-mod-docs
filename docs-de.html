@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#110b1c">
 <link rel="icon" type="image/svg+xml" href="arsa.svg">
 <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="glass.css"><link rel="stylesheet" href="reading.css"><link rel="stylesheet" href="identity.css"><script src="app.js" defer></script><script src="studio.js" defer></script>
-<link rel="stylesheet" href="pricing.css"><link rel="stylesheet" href="reference.css"><link rel="stylesheet" href="syntax.css?v=2"><script src="syntax.js?v=2" defer></script><link rel="alternate" hreflang="ru" href="docs.html"><link rel="alternate" hreflang="en" href="docs-en.html"><link rel="alternate" hreflang="es" href="docs-es.html"><link rel="alternate" hreflang="de" href="docs-de.html"><link rel="alternate" hreflang="fr" href="docs-fr.html"><link rel="alternate" hreflang="pt-BR" href="docs-pt-br.html"><link rel="stylesheet" href="welcome.css"><script src="guide-boot.js"></script><script src="guide-flow.js" defer></script><link rel="stylesheet" href="type.css"><link rel="stylesheet" href="demo.css"><script src="demo.js" defer></script></head>
+<link rel="stylesheet" href="pricing.css"><link rel="stylesheet" href="reference.css"><link rel="stylesheet" href="syntax.css?v=2"><script src="syntax.js?v=3" defer></script><link rel="alternate" hreflang="ru" href="docs.html"><link rel="alternate" hreflang="en" href="docs-en.html"><link rel="alternate" hreflang="es" href="docs-es.html"><link rel="alternate" hreflang="de" href="docs-de.html"><link rel="alternate" hreflang="fr" href="docs-fr.html"><link rel="alternate" hreflang="pt-BR" href="docs-pt-br.html"><link rel="stylesheet" href="welcome.css"><script src="guide-boot.js"></script><script src="guide-flow.js" defer></script><link rel="stylesheet" href="type.css"><link rel="stylesheet" href="demo.css"><script src="demo.js" defer></script></head>
 <body class="guide-page" data-flow="{&quot;previous&quot;: &quot;Vorheriger Abschnitt&quot;, &quot;next&quot;: &quot;Nächster Abschnitt&quot;, &quot;toc&quot;: &quot;Auf dieser Seite&quot;}" data-local="{&quot;copy&quot;: &quot;Kopieren&quot;, &quot;closeMenu&quot;: &quot;Menü schließen&quot;, &quot;openMenu&quot;: &quot;Menü öffnen&quot;, &quot;noResults&quot;: &quot;Keine Treffer. Suche nach einem Abschnitt oder Befehl.&quot;, &quot;copied&quot;: &quot;Kopiert&quot;, &quot;select&quot;: &quot;Text ausgewählt. Drücke Strg+C oder ⌘C.&quot;, &quot;schema&quot;: &quot;QSL-SCHEMA&quot;, &quot;unavailable&quot;: &quot;Die Befehle konnten nicht geladen werden. Lade die Datei oben herunter.&quot;}">
 <a class="skip" href="#main">Zum Inhalt springen</a>
 <header class="top">
@@ -260,21 +260,21 @@ cmd &quot;note&quot; {
 
 cmd &quot;entrydemo&quot; {
   select {}
-  exe { ret &quot;Entry menu&quot; &amp; rows entry() }
+  exe { ret &quot;Entry menu&quot; &amp; entry() }
 }
 
 btn auth {
   select {}
-  exe { ret &quot;Entry confirmed&quot; &amp; rows entry() }
+  exe { ret &quot;Entry confirmed&quot; &amp; entry() }
 }
 
 btn rules {
   select {}
   exe { ret md &quot;**Rules**&quot; }
 }</code></pre></div><p>Hier ist auth der Status einer Menüschaltfläche; auth() ruft ihren Handler auf. Zuerst erscheint die Bestätigung. Bei Erfolg ändert sich der Status vor dem Neuaufbau der Tastatur, dann erscheinen die Regeln. Das ist ein Menüschritt, keine Identitäts- oder Rechteprüfung.</p><p>In einem persönlichen Menü ändern Bedingungen die sichtbaren Schaltflächen. Eine gemeinsame Tastatur sieht für alle gleich aus; beim Klick wird der Status der klickenden Person erneut geprüft. Der Neuaufbau verlängert die Laufzeit nicht.</p><div class="ir-family"><h3 id="topic-instructions-9" data-toc>Vorgeschlagene ASL-IR-Formen</h3><p>In IR erzeugt der Makroaufruf ein Layout, der Statusabruf liefert i1. Der Schaltflächenname ist ein Literal, das beim Kompilieren aufgelöst wird. IR setzt den Status nicht direkt. Beide Formen sind noch nicht ausführbar.</p><div class="code-box manual-example"><div class="code-top"><span>IR-Ausschnitt</span><button class="copy" hidden type="button">Kopieren</button></div><pre tabindex="0"><code data-syntax="ir">%ok = call i1 @button.status(str &quot;auth&quot;)
-%panel = call rows @rows.entry()
+%panel = call rows @entry()
 %title = select i1 %ok, str &quot;**Entry confirmed**&quot;, str &quot;**Entry menu**&quot;
-ret md str %title &amp; rows %panel</code></pre></div></div><p>Geplant: bis zu fünf Schaltflächen pro Befehl und 48 Byte in callback_data einschließlich 16 Service-Bytes. Schaltflächenargumente sind Primitive, nicht User oder Chat. Bei abgelaufenen Menüs läuft kein Handler.</p></div></details></section>
+ret md str %title &amp; %panel</code></pre></div></div><p>Geplant: bis zu fünf Schaltflächen pro Befehl und 48 Byte in callback_data einschließlich 16 Service-Bytes. Schaltflächenargumente sind Primitive, nicht User oder Chat. Bei abgelaufenen Menüs läuft kein Handler.</p></div></details></section>
  <section id="permissions" data-search="permissions member moderator administrator owner users rechte zulassung liste id rolle">
   <h2>Berechtigungen für Befehle</h2>
   <p>Unterstützt deine Version Ausführungsbeschränkungen, setze sie vor die Argumente. Rolle, Mitgliederliste oder beides sind möglich. Zur Installation bleiben Adminrechte nötig.</p>

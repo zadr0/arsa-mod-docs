@@ -30,7 +30,7 @@
       else if (language !== 'qsl' && /^%\w/.test(value)) kind = 'register';
       else if (language !== 'qsl' && /^@\w/.test(value)) kind = 'target';
       else if (language !== 'qsl' && (prev === '->' || prev === 'mcr' || prev === 'btn'
-        || (prev === 'rows' && /^[ \t]*\(/.test(after)))) kind = 'target';
+        || ((prev === 'rows' || prev === '&') && /^[ \t]*\(/.test(after)))) kind = 'target';
       else if (language !== 'qsl' && (prev === '&' || (prev === '!' && beforePrev === '&'))
         && /^[A-Za-z_]\w*$/.test(value) && !words.has(value)) kind = 'alias';
       else if (value === 'str' && language === 'asl' && ![':', 'to'].includes(prev)

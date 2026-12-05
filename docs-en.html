@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#110b1c">
 <link rel="icon" type="image/svg+xml" href="arsa.svg">
 <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="glass.css"><link rel="stylesheet" href="reading.css"><link rel="stylesheet" href="identity.css"><script src="app.js" defer></script><script src="studio.js" defer></script>
-<link rel="stylesheet" href="pricing.css"><link rel="stylesheet" href="reference.css"><link rel="stylesheet" href="syntax.css?v=2"><script src="syntax.js?v=2" defer></script><link rel="alternate" hreflang="ru" href="docs.html"><link rel="alternate" hreflang="en" href="docs-en.html"><link rel="alternate" hreflang="es" href="docs-es.html"><link rel="alternate" hreflang="de" href="docs-de.html"><link rel="alternate" hreflang="fr" href="docs-fr.html"><link rel="alternate" hreflang="pt-BR" href="docs-pt-br.html"><link rel="stylesheet" href="welcome.css"><script src="guide-boot.js"></script><script src="guide-flow.js" defer></script><link rel="stylesheet" href="type.css"><link rel="stylesheet" href="demo.css"><script src="demo.js" defer></script></head>
+<link rel="stylesheet" href="pricing.css"><link rel="stylesheet" href="reference.css"><link rel="stylesheet" href="syntax.css?v=2"><script src="syntax.js?v=3" defer></script><link rel="alternate" hreflang="ru" href="docs.html"><link rel="alternate" hreflang="en" href="docs-en.html"><link rel="alternate" hreflang="es" href="docs-es.html"><link rel="alternate" hreflang="de" href="docs-de.html"><link rel="alternate" hreflang="fr" href="docs-fr.html"><link rel="alternate" hreflang="pt-BR" href="docs-pt-br.html"><link rel="stylesheet" href="welcome.css"><script src="guide-boot.js"></script><script src="guide-flow.js" defer></script><link rel="stylesheet" href="type.css"><link rel="stylesheet" href="demo.css"><script src="demo.js" defer></script></head>
 <body class="guide-page" data-flow="{&quot;previous&quot;: &quot;Previous section&quot;, &quot;next&quot;: &quot;Next section&quot;, &quot;toc&quot;: &quot;On this page&quot;}" data-local="{&quot;copy&quot;: &quot;Copy&quot;, &quot;closeMenu&quot;: &quot;Close menu&quot;, &quot;openMenu&quot;: &quot;Open menu&quot;, &quot;noResults&quot;: &quot;No results. Try a section or command name.&quot;, &quot;copied&quot;: &quot;Copied&quot;, &quot;select&quot;: &quot;Text selected. Press Ctrl+C or ⌘C.&quot;, &quot;schema&quot;: &quot;QSL SCHEMA&quot;, &quot;unavailable&quot;: &quot;Could not load the commands. Download the file above.&quot;}">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
@@ -260,21 +260,21 @@ cmd &quot;note&quot; {
 
 cmd &quot;entrydemo&quot; {
   select {}
-  exe { ret &quot;Entry menu&quot; &amp; rows entry() }
+  exe { ret &quot;Entry menu&quot; &amp; entry() }
 }
 
 btn auth {
   select {}
-  exe { ret &quot;Entry confirmed&quot; &amp; rows entry() }
+  exe { ret &quot;Entry confirmed&quot; &amp; entry() }
 }
 
 btn rules {
   select {}
   exe { ret md &quot;**Rules**&quot; }
 }</code></pre></div><p>Here auth is a button’s menu status, while auth() calls its handler. The confirmation button appears first. After a successful run, the status changes before rebuilding the keyboard and Rules appears. This is a menu step, not an identity or permissions check.</p><p>In a personal menu, conditions change what is shown. A shared keyboard looks the same to everyone; the clicking user&#x27;s status is rechecked at execution. Rebuilding does not extend the menu&#x27;s lifetime.</p><div class="ir-family"><h3 id="topic-instructions-9" data-toc>Proposed ASL IR forms</h3><p>In IR, the macro call builds a layout and the status read returns i1. The button name is a literal resolved at compile time. IR does not set this status directly. Neither form below can be executed yet.</p><div class="code-box manual-example"><div class="code-top"><span>IR excerpt</span><button class="copy" hidden type="button">Copy</button></div><pre tabindex="0"><code data-syntax="ir">%ok = call i1 @button.status(str &quot;auth&quot;)
-%panel = call rows @rows.entry()
+%panel = call rows @entry()
 %title = select i1 %ok, str &quot;**Entry confirmed**&quot;, str &quot;**Entry menu**&quot;
-ret md str %title &amp; rows %panel</code></pre></div></div><p>Planned limits: five buttons per command and 48 bytes in callback_data, including 16 service bytes. Button arguments are primitives, not User or Chat. Expired menus do not execute handlers.</p></div></details></section>
+ret md str %title &amp; %panel</code></pre></div></div><p>Planned limits: five buttons per command and 48 bytes in callback_data, including 16 service bytes. Button arguments are primitives, not User or Chat. Expired menus do not execute handlers.</p></div></details></section>
  <section id="permissions" data-search="permissions member moderator administrator owner users rights allowlist id role">
   <h2>Command permissions</h2>
   <p>If your build supports run restrictions, declare them before the arguments. You can check a role, a list of members, or both. This does not replace the admin rights needed to install a command.</p>

@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#110b1c">
 <link rel="icon" type="image/svg+xml" href="arsa.svg">
 <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="glass.css"><link rel="stylesheet" href="reading.css"><link rel="stylesheet" href="identity.css"><script src="app.js" defer></script><script src="studio.js" defer></script>
-<link rel="stylesheet" href="pricing.css"><link rel="stylesheet" href="reference.css"><link rel="stylesheet" href="syntax.css?v=2"><script src="syntax.js?v=2" defer></script><link rel="alternate" hreflang="ru" href="docs.html"><link rel="alternate" hreflang="en" href="docs-en.html"><link rel="alternate" hreflang="es" href="docs-es.html"><link rel="alternate" hreflang="de" href="docs-de.html"><link rel="alternate" hreflang="fr" href="docs-fr.html"><link rel="alternate" hreflang="pt-BR" href="docs-pt-br.html"><link rel="stylesheet" href="welcome.css"><script src="guide-boot.js"></script><script src="guide-flow.js" defer></script><link rel="stylesheet" href="type.css"><link rel="stylesheet" href="demo.css"><script src="demo.js" defer></script></head>
+<link rel="stylesheet" href="pricing.css"><link rel="stylesheet" href="reference.css"><link rel="stylesheet" href="syntax.css?v=2"><script src="syntax.js?v=3" defer></script><link rel="alternate" hreflang="ru" href="docs.html"><link rel="alternate" hreflang="en" href="docs-en.html"><link rel="alternate" hreflang="es" href="docs-es.html"><link rel="alternate" hreflang="de" href="docs-de.html"><link rel="alternate" hreflang="fr" href="docs-fr.html"><link rel="alternate" hreflang="pt-BR" href="docs-pt-br.html"><link rel="stylesheet" href="welcome.css"><script src="guide-boot.js"></script><script src="guide-flow.js" defer></script><link rel="stylesheet" href="type.css"><link rel="stylesheet" href="demo.css"><script src="demo.js" defer></script></head>
 <body class="guide-page" data-flow="{&quot;previous&quot;: &quot;Sección anterior&quot;, &quot;next&quot;: &quot;Sección siguiente&quot;, &quot;toc&quot;: &quot;En esta página&quot;}" data-local="{&quot;copy&quot;: &quot;Copiar&quot;, &quot;closeMenu&quot;: &quot;Cerrar menú&quot;, &quot;openMenu&quot;: &quot;Abrir menú&quot;, &quot;noResults&quot;: &quot;No hay resultados. Prueba con un nombre de sección o de comando.&quot;, &quot;copied&quot;: &quot;Copiado&quot;, &quot;select&quot;: &quot;Texto seleccionado. Pulsa Ctrl+C o ⌘C.&quot;, &quot;schema&quot;: &quot;ESQUEMA QSL&quot;, &quot;unavailable&quot;: &quot;No se pudieron cargar los comandos. Descarga el archivo de arriba.&quot;}">
 <a class="skip" href="#main">Ir al contenido</a>
 <header class="top">
@@ -260,21 +260,21 @@ cmd &quot;note&quot; {
 
 cmd &quot;entrydemo&quot; {
   select {}
-  exe { ret &quot;Entry menu&quot; &amp; rows entry() }
+  exe { ret &quot;Entry menu&quot; &amp; entry() }
 }
 
 btn auth {
   select {}
-  exe { ret &quot;Entry confirmed&quot; &amp; rows entry() }
+  exe { ret &quot;Entry confirmed&quot; &amp; entry() }
 }
 
 btn rules {
   select {}
   exe { ret md &quot;**Rules**&quot; }
 }</code></pre></div><p>Aquí auth es el estado de un botón del menú; auth() llama a su manejador. Al principio aparece el botón de confirmación. Tras una ejecución correcta, el estado cambia antes de reconstruir el teclado y aparecen las reglas. Es un paso del menú, no una comprobación de identidad o permisos.</p><p>En un menú personal, las condiciones cambian los botones visibles. Un teclado compartido se ve igual para todos; el estado del usuario se comprueba al pulsar. Reconstruir el teclado no prolonga el plazo.</p><div class="ir-family"><h3 id="topic-instructions-9" data-toc>Formas propuestas de ASL IR</h3><p>En IR, la llamada a la macro construye el diseño y la lectura del estado devuelve i1. El nombre del botón es un literal resuelto al compilar. IR no cambia este estado directamente. Estas formas todavía no se ejecutan.</p><div class="code-box manual-example"><div class="code-top"><span>Fragmento de IR</span><button class="copy" hidden type="button">Copiar</button></div><pre tabindex="0"><code data-syntax="ir">%ok = call i1 @button.status(str &quot;auth&quot;)
-%panel = call rows @rows.entry()
+%panel = call rows @entry()
 %title = select i1 %ok, str &quot;**Entry confirmed**&quot;, str &quot;**Entry menu**&quot;
-ret md str %title &amp; rows %panel</code></pre></div></div><p>Límites previstos: cinco botones por comando y 48 bytes en callback_data, incluidos 16 bytes de servicio. Los argumentos son primitivos, no User ni Chat. Un menú caducado no ejecuta manejadores.</p></div></details></section>
+ret md str %title &amp; %panel</code></pre></div></div><p>Límites previstos: cinco botones por comando y 48 bytes en callback_data, incluidos 16 bytes de servicio. Los argumentos son primitivos, no User ni Chat. Un menú caducado no ejecuta manejadores.</p></div></details></section>
  <section id="permissions" data-search="permissions member moderator administrator owner users permisos lista id rol">
   <h2>Permisos de comandos</h2>
   <p>Si tu versión admite restricciones, decláralas antes de los argumentos. Puedes comprobar un rol, una lista o ambos. Esto no sustituye los permisos de administrador para instalar.</p>

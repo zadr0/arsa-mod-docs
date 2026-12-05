@@ -1,0 +1,25 @@
+/* Reading aids: one open vertical rail, no nested panels. */
+.guide-reading .guide-depth {
+  margin-block: clamp(1.5rem, 4vw, 2.5rem);
+  max-width: 47rem;
+  padding: .1rem 0 .1rem clamp(.85rem, 3vw, 1.35rem);
+  border-inline-start: 2px solid #a681bd;
+  scroll-margin-top: 6rem;
+}
+.guide-reading .guide-depth h3 { margin: 0 0 .45rem; color: #f3e8f8; line-height: 1.3; }
+.guide-reading .guide-depth > p { margin: 0; color: #cdbfd8; }
+.guide-depth dl { margin: .85rem 0 0; }
+.guide-depth dl > div {
+  display: grid;
+  grid-template-columns: minmax(9rem, .28fr) minmax(0, 1fr);
+  gap: .25rem 1rem;
+  padding-block: .66rem;
+  border-top: 1px solid #a282b138;
+}
+.guide-depth dt { font-weight: 680; color: #f0dbfc; line-height: 1.48; }
+.guide-depth dd { margin: 0; line-height: 1.6; color: #ded2e7; overflow-wrap: anywhere; }
+.guide-depth a { color: #f0dbfc; text-decoration: underline; text-decoration-color: #b795ca; text-underline-offset: .2em; }
+.guide-depth a:focus-visible { outline: 2px solid #d7b4ea; outline-offset: 3px; border-radius: 3px; }
+@media (max-width: 620px) {
+  .guide-depth dl > div { grid-template-columns: minmax(0, 1fr); padding-block: .7rem; }
+}

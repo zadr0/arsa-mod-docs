@@ -1,10 +1,10 @@
 'use strict';
 (() => {
-  const words = new Set('import cmd btn mcr menu permissions moderator administrator admin owner group member users select required optional exe ir let const set if else while limit repeat ret reject md row rows button style to'.split(' '));
+  const words = new Set('import cmd btn mcr menu permissions moderator administrator admin owner group member users select required optional exe ir let const set if else while limit repeat ret reject md row rows button style to order lim fmt asc desc'.split(' '));
   const types = new Set('u8 u16 u32 i1 i32 str bool flags u64 i8 i16 i64 byte string User Chat'.split(' '));
   const ops = new Set('add sub mul div rem concat len eq ne lt le gt ge udiv urem and or xor shl lshr icmp call zext trunc ult ule ugt uge'.split(' '));
   const styles = new Set(['primary', 'success', 'danger', 'default']);
-  const lexer = /\/\/[^\n]*|"(?:\\[^\n]|[^"\\\n])*(?:"|(?=\n|$))|\/asl\b(?:[ \t]+schema\b)?(?:[ \t]+(?:put|list|show|del)\b)?|@[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*|%[A-Za-z_0-9]\w*|-?(?:0x[\da-fA-F]+|\d+)(?:ms|s|m|h)?\b|[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*|->|=>|&&|\|\||!=|<=|>=|==|\.\.|[{}()[\]:;?,<>!=&%@|+*/.-]/g;
+  const lexer = /\/\/[^\n]*|"(?:\\[^\n]|[^"\\\n])*(?:"|(?=\n|$))|\/asl\b(?:[ \t]+schema\b)?(?:[ \t]+(?:put|list|show|del)\b)?|@[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*|%[A-Za-z_0-9]\w*|\$q\b|-?(?:0x[\da-fA-F]+|\d+)(?:ms|s|m|h)?\b|[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*|->|=>|&&|\|\||!=|<=|>=|==|\.\.|[{}()[\]:;?,<>!=&%@|+*/.-]/g;
   const hostCall = /^(?:api|rng|db|text|mod|chat|user|button|rows)\./;
   function tokens(source, language) {
     const fragment = document.createDocumentFragment();
@@ -25,6 +25,8 @@
       else if (value.startsWith('"')) kind = 'string';
       else if (value.startsWith('/asl')) kind = 'command';
       else if (/^(?:-?\d|true$|false$)/.test(value)) kind = 'literal';
+      else if (language === 'asl' && (value === '$q' || prev === '$q')) kind = value === '$q' ? 'keyword' : 'schema';
+      else if (language === 'asl' && /^(?:order|lim|fmt)$/.test(value) && /^[ \t]*\(/.test(after)) kind = 'keyword';
       else if (language === 'qsl' && prev === '&' && /^[A-Za-z_]/.test(value)) kind = 'schema';
       else if (value === 'rows' && language === 'ir' && prev === 'call') kind = 'type';
       else if (language !== 'qsl' && /^%\w/.test(value)) kind = 'register';

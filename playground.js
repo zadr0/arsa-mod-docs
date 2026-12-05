@@ -262,7 +262,7 @@ for (const input of [aslSource,args,qslSource,useSchema]) input.addEventListener
 });
 
 qslSource.value = wallet;
-const initialMode = new URLSearchParams(location.search).get('mode');
+const initialMode = new URLSearchParams(location.search).get('mode') ?? (location.hash === '#rule-bench' ? 'rules' : null);
 tab('asl',false,false,false);
 applyExample('multiply');
 if (initialMode === 'qsl' || initialMode === 'rules' || initialMode === 'both') tab(initialMode,false,false,false);

@@ -1,0 +1,13 @@
+.guide-reading .runtime-faq { margin-block: 1.45rem 2rem; max-width: 48rem; }
+.guide-reading .runtime-faq h3 { color: #f3e8f8; margin-bottom: .45rem; }
+.guide-reading .runtime-faq > p { margin-bottom: 1rem; }
+.runtime-faq .guide-disclosure { margin-block: .5rem; }
+.runtime-faq .disclosure-label strong { line-height: 1.35; }
+.runtime-flow { counter-reset: runtime-step; padding: .2rem 0 0; margin: .9rem 0; list-style: none; }
+.runtime-flow li { counter-increment: runtime-step; padding: .2rem 0 1rem 2.65rem; margin: 0; position: relative; }
+.runtime-flow li:last-child { padding-bottom: .2rem; }
+.runtime-flow li:not(:last-child)::after { content: ""; position: absolute; top: 1.85rem; bottom: .2rem; left: .86rem; border-left: 1px solid #ac84bf80; }
+.runtime-flow li::before { content: counter(runtime-step) / ""; position: absolute; top: .1rem; left: 0; width: 1.75rem; height: 1.75rem; display: grid; place-items: center; border-radius: 50%; border: 1px solid #b593c9a3; color: #ebd1f7; background: #291d36; font-size: .8rem; font-variant-numeric: tabular-nums; }
+.runtime-flow strong, .runtime-flow span { display: block; }
+.runtime-flow span { line-height: 1.5; color: #d9cde2; }
+.guide-reading .runtime-example { border-inline-start: 2px solid #ba97cf; padding: .25rem 0 .25rem .8rem; color: #e7d7ef; }

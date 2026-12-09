@@ -1,0 +1,25 @@
+/* Settings recipes share the guide's code panels but use a quieter policy palette. */
+.guide-reading #settings .settings-syntax {
+  --setting-action: #dfc8fc;
+  --setting-value: #f1cfaa;
+  --setting-state: #c5e2d7;
+  --setting-separator: #c0adce;
+}
+.guide-reading #settings .settings-syntax :is(.setting-token-action, .setting-token-command) {
+  color: var(--setting-action);
+  font-weight: 600;
+}
+.guide-reading #settings .settings-syntax :is(.setting-token-duration, .setting-token-number) {
+  color: var(--setting-value);
+}
+.guide-reading #settings .settings-syntax :is(.setting-token-state, .setting-token-string) {
+  color: var(--setting-state);
+}
+.guide-reading #settings .settings-syntax :is(.setting-token-mark, .setting-token-identifier) {
+  color: var(--setting-separator);
+}
+@media (forced-colors: active) {
+  .guide-reading #settings .settings-syntax .setting-token {
+    color: CanvasText;
+  }
+}

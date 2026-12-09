@@ -191,9 +191,8 @@
     const w=canvas.width, h=canvas.height, asset=data.meta ? sourceImage(data.meta)?.image : state().image;
     if(asset) ctx.drawImage(asset,0,0);
     else {
-      const g=ctx.createLinearGradient(0,0,w,h);g.addColorStop(0,"#271938");g.addColorStop(.52,"#181120");g.addColorStop(1,"#312044");
-      ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
-      ctx.strokeStyle="#5a4269";ctx.lineWidth=1;
+      ctx.fillStyle="#1b1720";ctx.fillRect(0,0,w,h);
+      ctx.strokeStyle="#3a303f";ctx.lineWidth=1;
       for(let x=0;x<w;x+=64){ctx.beginPath();ctx.moveTo(x+.5,0);ctx.lineTo(x+.5,h);ctx.stroke();}
       for(let y=0;y<h;y+=64){ctx.beginPath();ctx.moveTo(0,y+.5);ctx.lineTo(w,y+.5);ctx.stroke();}
     }

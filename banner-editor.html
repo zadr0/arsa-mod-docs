@@ -1,31 +1,59 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Редактор баннеров · Arsa Mod</title><link rel="stylesheet" href="banner-editor.css"><script src="banner-editor.js" defer></script></head>
-<body><header class="bar"><div class="frame brand"><img class="mark" width="35" height="35" src="arsa.svg" alt=""><div><strong>Arsa Mod</strong><small>Инструменты оформления</small></div><nav class="brand-links" aria-label="Справка"><a href="banner-guide.html">Синтаксис</a><a href="playground.html">ASLQ</a></nav></div></header>
-<main class="frame"><header class="intro"><h1>Редактор баннеров</h1><p>Загрузи фон и нажми на нужное место на макете. Поля, которые не добавишь в декларацию, бот рисовать не будет.</p></header>
-<div class="workspace">
-<section class="panel visual" aria-labelledby="preview-title"><div class="section-head"><div><h2 id="preview-title">Превью</h2><p>Значения и шрифты для примера</p></div><output id="resolution">1280 × 720</output></div>
-<div class="canvas-wrap"><canvas id="preview" width="1280" height="720" aria-label="Предпросмотр. Клик выбирает координаты; их также можно ввести в полях X и Y."></canvas></div>
-<div class="canvas-actions"><output id="pointer">Координаты: —</output><label class="preview-state">Динамика <select id="preview-state"><option value="up">Рост</option><option value="down">Снижение</option><option value="none">Нет изменения</option></select></label><label class="button" for="asset">Выбрать PNG</label><input type="file" id="asset" accept=".png,image/png" aria-label="Выбрать PNG" class="hidden-file"><button type="button" id="export-png" disabled>Сохранить PNG</button></div>
-<p class="hint">PNG до 1920 × 1080 и 2 МиБ. Файл остаётся в браузере. Превью не повторяет шрифты бота пиксель в пиксель.</p></section>
-<section class="panel controls" aria-labelledby="layout-title"><div class="section-head"><div><h2 id="layout-title">Расстановка</h2><p>Координаты от верхнего левого угла</p></div></div>
-<label>Вид статистики <select id="kind"></select></label>
-<label>Элемент <select id="metric"></select></label>
-<div id="text-options"><label class="toggle"><input id="diff" type="checkbox"> Разместить изменение <code>diff(…)</code></label>
-<div class="row" id="branch-options" hidden><label>Ветка <select id="branch"><option value="legacy">Любое изменение</option><option value="up">Рост · up</option><option value="down">Снижение · down</option></select></label><label>Изображение <select id="branch-asset" disabled><option value="">Без PNG</option></select></label></div>
-<div class="row"><label>Шрифт <select id="font"><option>Sans-Serif</option><option>Sans-Bold</option><option>Mono</option></select></label><label>Размер, px <input id="size" type="number" min="8" max="96" value="32"></label><label>Цвет <input id="color" type="color" value="#ffffff"></label></div></div>
-<div class="row"><label>X <input id="x" type="number" min="0" value="180"></label><label>Y <input id="y" type="number" min="0" value="320"></label></div>
-<div id="heat-options" hidden><div class="row"><label>Ячейка, px <input id="cell" type="number" min="1" max="1920" value="5"></label><label>Строки <input id="rows" type="number" min="1" max="7" value="7"></label><label>Столбцы <input id="cols" type="number" min="1" max="30" value="20"></label></div>
-<div class="palette"><div class="row-spread"><strong>Палитра</strong><button type="button" id="add-stop">Добавить цвет</button></div><div id="stops"></div><p class="hint">От наименьшей активности к наибольшей.</p></div></div>
-<div class="row-spread"><button type="button" class="primary" id="apply-field">Записать в декларацию</button><button type="button" id="remove-field">Убрать</button></div>
-<p id="field-status" class="hint" role="status" aria-live="polite"></p>
-</section>
-<section class="panel source" aria-labelledby="assets-title"><div class="section-head"><div><h2 id="assets-title">Изображения веток</h2><p>PNG для роста и снижения привязываются к их координатам. Загрузи оба файла, чтобы сравнить состояния.</p></div><label class="button" for="extra-assets">Добавить PNG</label><input type="file" id="extra-assets" accept=".png,image/png" multiple aria-label="Добавить PNG для веток" class="hidden-file"></div>
-<ul id="asset-list" class="asset-list" aria-live="polite"></ul><p id="asset-status" class="hint" role="status"></p></section>
-<section class="panel source" aria-labelledby="source-title"><div class="section-head"><div><h2 id="source-title">Декларация</h2><p>Правки сразу видны на превью, если синтаксис верный.</p></div><button type="button" id="example">Пример</button></div>
-<label for="code" class="sr">Исходный текст декларации</label><textarea spellcheck="false" autocapitalize="off" autocomplete="off" id="code" rows="7"></textarea>
-<div class="source-actions"><label class="button" for="import-dsl">Открыть .txt</label><input type="file" id="import-dsl" accept=".txt,.arsabanner,text/plain" aria-label="Открыть декларацию" class="hidden-file"><button type="button" id="export-dsl">Сохранить .txt</button><button type="button" id="copy-dsl">Скопировать для Telegram</button><button type="button" id="export-zip" class="primary" disabled>Собрать ZIP</button></div>
-<p id="usage" class="hint"></p><p id="zip-status" class="hint" role="status"></p>
-<p id="diagnostic" class="hint" role="status" aria-live="polite"></p></section>
-</div></main></body></html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#151219">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Шаблоны баннеров · Arsa Mod</title>
+<link rel="icon" type="image/svg+xml" href="arsa.svg">
+<link rel="stylesheet" href="type.css"><link rel="stylesheet" href="tool-workbench.css">
+<link rel="stylesheet" href="banner-editor.css?v=workbench-1">
+<script src="banner-editor.js?v=workbench-1" defer></script>
+<script src="tool-workbench.js" defer></script>
+</head><body class="tool-page">
+<a class="tool-skip" href="#lab" data-wb="skip">К рабочей области</a>
+<header class="tool-header"><div class="tool-wrap tool-header-inner">
+  <a id="home-link" class="tool-brand" href="docs.html"><img src="arsa.svg" alt="" width="36" height="36"><span>Arsa <strong>Mod</strong><small data-wb="docs">К документации</small></span></a>
+  <nav class="tool-nav" aria-label="Инструменты" data-tool-label><a href="playground.html" data-tool="aslq">ASLQ</a><a href="rule-test.html" data-tool="rules">Проверка правил</a><a href="banner-editor.html" data-tool="banners" aria-current="page">Шаблоны баннеров</a></nav>
+ </div></header>
+<main class="tool-wrap" id="lab" tabindex="-1">
+ <section class="tool-intro"><h1>Шаблоны баннеров</h1><p>Размести показатели на фоне и собери пакет для бота. В шаблон попадут только те поля, которые ты добавишь.</p></section>
+ <div class="tool-workbench" data-wb>
+<div class="tool-rail"><div class="tool-tabs" data-wb-tabs role="tablist" aria-label="Редактор баннера" hidden><button type="button" role="tab" id="tab-layout" aria-controls="pane-layout" aria-selected="true" tabindex="0">Расстановка</button><button type="button" role="tab" id="tab-source" aria-controls="pane-source" aria-selected="false" tabindex="-1">Декларация</button><button type="button" role="tab" id="tab-assets" aria-controls="pane-assets" aria-selected="false" tabindex="-1">Изображения</button></div><a class="tool-reference" href="banner-guide.html">Справочник синтаксиса <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9m-4-4 4 4-4 4"/></svg></a></div>
+ <div class="tool-columns banner-columns"><div class="tool-input">
+<section id="pane-layout" class="tool-mode" data-wb-panel>
+ <div class="tool-pane"><h2 id="layout-title">Параметры элемента</h2>
+ <p class="tool-hint">Выбери элемент, затем нажми на макет или введи X и Y. Отсчёт идёт от верхнего левого угла.</p>
+ <div class="tool-fields"><label class="tool-field"><span>Статистика</span><select id="kind"></select></label><label class="tool-field"><span>Показатель</span><select id="metric"></select></label></div>
+ <div class="tool-fields"><label class="tool-field"><span>X, px</span><input id="x" type="number" min="0" value="180"></label><label class="tool-field"><span>Y, px</span><input id="y" type="number" min="0" value="320"></label></div>
+ <div id="text-options">
+ <div class="tool-fields banner-type-row"><label class="tool-field"><span>Шрифт</span><select id="font"><option>Sans-Serif</option><option>Sans-Bold</option><option>Mono</option></select></label><label class="tool-field"><span>Размер, px</span><input id="size" type="number" min="8" max="96" value="32"></label><label class="tool-field"><span>Цвет</span><input id="color" type="color" value="#ffffff"></label></div>
+ <label class="banner-toggle"><input id="diff" type="checkbox">Разместить изменение показателя</label>
+ <div class="tool-fields" id="branch-options" hidden><label class="tool-field"><span>Изменение</span><select id="branch"><option value="legacy">Любое</option><option value="up">Рост · up</option><option value="down">Снижение · down</option></select></label><label class="tool-field"><span>Изображение</span><select id="branch-asset" disabled><option value="">Без PNG</option></select></label></div></div>
+ <div id="heat-options" hidden><div class="tool-fields banner-heat-row"><label class="tool-field"><span>Ячейка, px</span><input id="cell" type="number" min="1" max="1920" value="5"></label><label class="tool-field"><span>Строки</span><input id="rows" type="number" min="1" max="7" value="7"></label><label class="tool-field"><span>Столбцы</span><input id="cols" type="number" min="1" max="30" value="20"></label></div>
+ <div class="banner-palette"><div class="tool-row-head"><h3>Цвета тепловой карты</h3><button type="button" id="add-stop">Добавить цвет</button></div><div id="stops"></div><p class="tool-note">От наименьшей активности к наибольшей.</p></div></div>
+ <div class="tool-actions"><button type="button" class="tool-primary" id="apply-field">Записать в декларацию</button><button type="button" id="remove-field">Убрать</button><a class="tool-mobile-jump" href="#preview-title">К макету</a></div>
+ <p id="field-status" class="tool-note tool-status" role="status"></p>
+ </div></section>
+<section id="pane-source" class="tool-mode" data-wb-panel>
+ <div class="tool-pane"><div class="tool-row-head"><h2 id="source-title">Декларация</h2><button type="button" id="example">Пример</button></div>
+ <p class="tool-hint">Измени параметры вручную или открой текстовый файл. Если в записи ошибка, ниже появится подсказка.</p>
+ <label class="tool-field" for="code"><span>Исходный текст</span><textarea spellcheck="false" autocapitalize="off" autocomplete="off" id="code" rows="9"></textarea></label>
+ <p id="diagnostic" class="tool-note tool-status" role="status"></p>
+ <div class="tool-actions"><label class="tool-button" for="import-dsl">Открыть .txt</label><input type="file" id="import-dsl" accept=".txt,.arsabanner,text/plain" aria-label="Открыть декларацию" class="hidden-file"><button type="button" id="export-dsl">Сохранить .txt</button><button type="button" id="copy-dsl">Копировать для Telegram</button></div>
+ <div class="banner-export"><h3>Пакет для бота</h3><p id="usage" class="tool-note"></p>
+ <div class="tool-actions"><button type="button" id="export-zip" class="tool-primary" disabled>Собрать ZIP</button></div><p id="zip-status" class="tool-note tool-status" role="status"></p></div>
+ </div></section>
+<section id="pane-assets" class="tool-mode" data-wb-panel>
+ <div class="tool-pane"><h2 id="assets-title">Изображения для изменений</h2><p class="tool-hint">Загрузи отдельные PNG для роста и снижения. Затем выбери нужный файл в расстановке, рядом с типом изменения.</p>
+ <div class="tool-actions"><label class="tool-button" for="extra-assets">Добавить PNG</label><input type="file" id="extra-assets" accept=".png,image/png" multiple aria-label="Добавить PNG для веток" class="hidden-file"></div>
+ <ul id="asset-list" class="asset-list" aria-live="polite"></ul><p id="asset-status" class="tool-note tool-status" role="status"></p></div>
+ </section></div>
+ <section class="tool-pane tool-output" aria-labelledby="preview-title"><div class="tool-row-head"><h2 id="preview-title" tabindex="-1">Макет</h2><output id="resolution">1280 × 720</output></div>
+ <p class="tool-hint">Значения примерные. Клик выбирает точку, но не добавляет поле сам.</p>
+ <div class="canvas-wrap"><canvas id="preview" width="1280" height="720" aria-label="Макет баннера. Координаты также можно ввести в полях X и Y."></canvas></div>
+ <div class="banner-caption"><output id="pointer">Координаты: —</output><label class="tool-field"><span>Динамика</span><select id="preview-state"><option value="up">Рост</option><option value="down">Снижение</option><option value="none">Без изменения</option></select></label></div>
+ <div class="tool-actions"><label class="tool-button" for="asset">Выбрать фон PNG</label><input type="file" id="asset" accept=".png,image/png" aria-label="Выбрать фон PNG" class="hidden-file"><button type="button" id="export-png" disabled>Скачать исходный PNG</button><button type="button" class="tool-mobile-jump" data-wb-open="layout">К полям</button></div>
+ <p class="tool-note">PNG до 1920 × 1080 и 2 МиБ. Файлы остаются в браузере. Шрифты в макете могут отличаться от шрифтов бота.</p>
+ </section></div></div>
+ <noscript><p class="tool-hint">Для работы редактора нужен JavaScript.</p></noscript>
+</main></body></html>

@@ -1,44 +1,46 @@
 <!doctype html>
-<html lang="ru">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#13101c"><meta name="description" content="Проверка правил Arsa Mod">
-<title>Arsa Mod · Проверка правил</title>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#151219">
+<title>Проверка правил · Arsa Mod</title>
 <link rel="icon" type="image/svg+xml" href="arsa.svg">
-<link rel="stylesheet" href="playground.css">
-<link rel="stylesheet" href="ide.css">
-<link rel="stylesheet" href="workspace.css">
-<link rel="stylesheet" href="dual-workspace.css">
-<link rel="stylesheet" href="type.css"><link rel="stylesheet" href="aslq.css"><script src="aslq-nav.js" defer></script><script type="module" src="ide.mjs?v=aslq"></script></head><body class="aslq-ui"><a class="skip" href="#rule-bench" data-tool-skip>К проверке правил</a><header class="top"><div class="wrap top-inner"><a class="brand" id="home-link" href="docs.html"><img src="arsa.svg" alt="" width="32" height="32"><span>Arsa <strong>Mod</strong></span></a><nav class="aslq-nav" aria-label="Инструменты" data-tool-label><a href="playground.html" data-tool="aslq">ASLQ</a><a href="rule-test.html" data-tool="rules">Проверка правил</a><a href="banner-editor.html" data-tool="banners">Шаблоны баннеров</a></nav></div></header><main class="wrap" id="lab"><section class="sandbox" id="rule-bench" aria-labelledby="rules-title">
-<header class="intro-small"><h1 id="rules-title" data-ide="3">Проверка правил</h1><p data-ide="5">Локальная модель, без сетевых запросов.</p></header>
-<details open><summary><span data-ide="6">Антифлуд</span></summary>
-<form class="policy-form" id="test-flood">
-  <p class="policy-tip" data-ide="13">По событию на строку. Формат: секунда, пробел, имя.</p>
-  <label><span data-ide="10">Лимит сообщений</span><input name="limit" type="number" min="1" max="100" value="3" required></label>
-  <label><span data-ide="11">Окно, с</span><input name="window" type="number" min=".1" max="3600" step=".1" value="5" required></label>
-  <label class="policy-tip"><span data-ide="12">События</span><textarea name="events" maxlength="4096" spellcheck="false" required>0 alex
+<link rel="stylesheet" href="type.css"><link rel="stylesheet" href="tool-workbench.css">
+<script src="aslq-nav.js" defer></script>
+<script type="module" src="ide.mjs?v=aslq"></script>
+<script src="tool-workbench.js" defer></script>
+</head><body class="tool-page">
+<a class="tool-skip" href="#lab" data-wb="skip">К рабочей области</a>
+<header class="tool-header"><div class="tool-wrap tool-header-inner">
+  <a id="home-link" class="tool-brand" href="docs.html"><img src="arsa.svg" alt="" width="36" height="36"><span>Arsa <strong>Mod</strong><small data-wb="docs">К документации</small></span></a>
+  <nav class="tool-nav" aria-label="Инструменты" data-tool-label><a href="playground.html" data-tool="aslq">ASLQ</a><a href="rule-test.html" data-tool="rules" aria-current="page">Проверка правил</a><a href="banner-editor.html" data-tool="banners">Шаблоны баннеров</a></nav>
+ </div></header>
+<main class="tool-wrap" id="lab" tabindex="-1">
+ <section class="tool-intro"><h1 id="rules-title" data-ide="3">Проверка правил</h1><p data-ide="5">Проверь правило на примерах. Модель работает в браузере и не отправляет ничего в Telegram.</p></section>
+ <div class="tool-workbench" id="rule-bench" data-wb>
+<div class="tool-rail"><div class="tool-tabs" data-wb-tabs role="tablist" aria-label="Тип проверки" data-wb-label="ruleType" hidden><button type="button" role="tab" id="tab-flood" aria-controls="pane-flood" aria-selected="true" tabindex="0" data-ide="6">Антифлуд</button><button type="button" role="tab" id="tab-words" aria-controls="pane-words" aria-selected="false" tabindex="-1" data-ide="7">Слова и фразы</button><button type="button" role="tab" id="tab-regex" aria-controls="pane-regex" aria-selected="false" tabindex="-1" data-ide="8">Regexp для ссылок</button></div></div><section id="pane-flood" class="tool-mode" data-wb-panel><form id="test-flood" class="tool-columns">
+   <div class="tool-pane tool-input"><h2 data-wb="input">Входные данные</h2><p class="tool-hint" data-ide="13">По одному событию на строку. Время не убывает. Лимит считается отдельно для каждого имени.</p>
+   <div class="tool-fields"><label class="tool-field"><span data-ide="10">Лимит сообщений</span><input name="limit" type="number" min="1" max="100" step="1" value="3" required></label><label class="tool-field"><span data-ide="11">Окно, с</span><input name="window" type="number" min=".1" max="3600" step=".1" value="5" required></label></div><label class="tool-field"><span data-ide="12">События (секунда и имя)</span><textarea name="events" rows="6" maxlength="4096" spellcheck="false" required>0 alex
 1 mira
 2 alex
 3 alex
 4 alex
 9 alex</textarea></label>
-  <div class="policy-controls"><button class="run" data-ide="9">Тестировать</button></div>
-  <output class="policy-result" aria-live="polite" hidden></output></form></details>
-<details><summary><span data-ide="7">Слова и фразы</span></summary>
-<form class="policy-form" id="test-words">
-  <p class="policy-tip" data-ide="16">Проверка целых слов без учёта регистра.</p>
-  <label><span data-ide="14">Слова и фразы</span><textarea name="phrases" maxlength="4096" spellcheck="false" required>red fox
-pine</textarea></label>
-  <label><span data-ide="15">Текст сообщения</span><textarea name="message" maxlength="4096" spellcheck="false" required>The red fox passed an alpine cottage.</textarea></label>
-  <div class="policy-controls"><button class="run" data-ide="9">Тестировать</button></div>
-  <output class="policy-result" aria-live="polite" hidden></output></form></details>
-<details><summary><span data-ide="8">Regexp для ссылок</span></summary>
-<form class="policy-form" id="test-regex">
-  <p class="policy-tip" data-ide="22">Проверка без открытия ссылок. Синтаксис браузера может отличаться от синтаксиса бота.</p>
-  <label><span data-ide="17">Шаблон</span><input name="pattern" maxlength="256" value="(^|\.)example\.org$" spellcheck="false" required></label>
-  <label><span data-ide="18">Цель проверки</span><select name="target"><option value="host" data-ide="19">Имя хоста</option><option value="url" data-ide="20">Полный URL</option></select></label>
-  <label class="policy-tip"><span data-ide="21">HTTP(S)-ссылки</span><textarea name="urls" maxlength="8192" spellcheck="false" required>https://docs.example.org/guide
+   <div class="tool-actions"><button class="tool-primary" type="submit" data-ide="9">Тестировать</button></div>
+   </div><section class="tool-pane tool-output" aria-labelledby="result-flood"><h2 id="result-flood" data-wb="result">Результат</h2>
+   <p class="tool-hint tool-empty" data-wb="floodEmpty">Здесь появится журнал: время, имя, число сообщений в окне и результат проверки.</p><output class="tool-result" aria-live="polite" tabindex="0" hidden></output>
+   </section></form></section><section id="pane-words" class="tool-mode" data-wb-panel><form id="test-words" class="tool-columns">
+   <div class="tool-pane tool-input"><h2 data-wb="input">Входные данные</h2><p class="tool-hint" data-ide="16">Проверяются целые слова без учёта регистра.</p>
+   <label class="tool-field"><span data-ide="14">Слова и фразы</span><textarea name="phrases" rows="3" maxlength="4096" spellcheck="false" required>red fox
+pine</textarea></label><label class="tool-field"><span data-ide="15">Текст сообщения</span><textarea name="message" rows="3" maxlength="4096" spellcheck="false" required>The red fox passed an alpine cottage.</textarea></label>
+   <div class="tool-actions"><button class="tool-primary" type="submit" data-ide="9">Тестировать</button></div>
+   </div><section class="tool-pane tool-output" aria-labelledby="result-words"><h2 id="result-words" data-wb="result">Результат</h2>
+   <p class="tool-hint tool-empty" data-wb="wordsEmpty">Здесь появятся только те слова и фразы из списка, которые найдены в сообщении.</p><output class="tool-result" aria-live="polite" tabindex="0" hidden></output>
+   </section></form></section><section id="pane-regex" class="tool-mode" data-wb-panel><form id="test-regex" class="tool-columns">
+   <div class="tool-pane tool-input"><h2 data-wb="input">Входные данные</h2><p class="tool-hint" data-ide="22">До 64 ссылок за тест, без сетевых запросов. Синтаксис RegExp браузера может отличаться от синтаксиса бота.</p>
+   <label class="tool-field"><span data-ide="17">Шаблон JavaScript RegExp</span><input name="pattern" type="text" maxlength="256" value="(^|\.)example\.org$" spellcheck="false" required></label><label class="tool-field"><span data-ide="18">Цель проверки</span><select name="target"><option value="host" data-ide="19">Имя хоста</option><option value="url" data-ide="20">Полный URL</option></select></label><label class="tool-field"><span data-ide="21">HTTP(S)-ссылки</span><textarea name="urls" rows="3" maxlength="8192" spellcheck="false" required>https://docs.example.org/guide
 https://example.com/about</textarea></label>
-  <div class="policy-controls"><button class="run" data-ide="9">Тестировать</button></div>
-  <output class="policy-result" aria-live="polite" hidden></output></form></details>
-</section></main></body></html>
+   <div class="tool-actions"><button class="tool-primary" type="submit" data-ide="9">Тестировать</button></div>
+   </div><section class="tool-pane tool-output" aria-labelledby="result-regex"><h2 id="result-regex" data-wb="result">Результат</h2>
+   <p class="tool-hint tool-empty" data-wb="regexEmpty">Здесь появится результат для каждой ссылки в том же порядке, что и во входном списке.</p><output class="tool-result" aria-live="polite" tabindex="0" hidden></output>
+   </section></form></section></div><noscript><p class="tool-hint">Для запуска примеров нужен JavaScript. JavaScript is required to run the examples.</p></noscript>
+</main></body></html>

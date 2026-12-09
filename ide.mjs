@@ -12,7 +12,7 @@ const locale=document.documentElement.lang.toLowerCase();
 const t=(i)=>(text[locale]||text.en)[i];
 const by=id=>document.getElementById(id);
 for(const el of document.querySelectorAll("[data-ide]"))el.textContent=t(Number(el.dataset.ide));
-const editors = ["asl","qsl"].map(mode=>({editor:by(mode+"-source"),lines:by(mode+"-lines"),caret:by(mode+"-caret"),panel:by(mode+"-panel")}));
+const editors = ["asl","qsl"].map(mode=>({editor:by(mode+"-source"),lines:by(mode+"-lines"),caret:by(mode+"-caret"),panel:by(mode+"-panel")})).filter(item=>item.editor&&item.lines&&item.caret&&item.panel);
 let currentDiagnostic=null;
 function paint(item){
  const {editor,lines,caret,panel}=item;
@@ -38,7 +38,7 @@ document.addEventListener("arsa:refresh-syntax",()=>editors.forEach(paint));
 document.addEventListener("arsa:diagnostic",e=>{currentDiagnostic=e.detail;editors.forEach(paint);});
 editors.forEach(paint);
 function listen(id,cb){
- const form=by(id), result=form.querySelector("output");
+ const form=by(id); if(!form)return; const result=form.querySelector("output");
  form.addEventListener("submit",async e=>{e.preventDefault();if(form.ariaBusy==="true")return;const data=new FormData(form);form.ariaBusy="true";try{result.textContent=await cb(data);}catch(err){result.textContent=err.kind==="timeout"?t(30):err.kind==="pattern"?t(29):t(31)+(/^\d+$/.test(err.message)?" · "+t(1)+" "+err.message:"");}finally{form.ariaBusy="false";result.hidden=false;}});
 }
 listen("test-flood",data=>{const rows=flood(data.get("events").slice(0,4096),Number(data.get("limit")),Number(data.get("window")));return rows.map(r=>r.time+"s  "+r.sender+"  "+r.count+"  "+t(r.exceeded?23:24)).join("\n")||t(25);});

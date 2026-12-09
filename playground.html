@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#13101c"><meta name="description" content="Arsa Mod Playground · ASL и схемы QSL">
-<title>Arsa Mod · Playground</title>
+<title>ASLQ · Arsa Mod</title>
 <link rel="icon" type="image/svg+xml" href="arsa.svg">
 <link rel="stylesheet" href="playground.css">
 <link rel="stylesheet" href="ide.css">
@@ -11,38 +11,29 @@
 <link rel="stylesheet" href="dual-workspace.css">
 <script type="module" src="example-picker.mjs"></script>
 <link rel="stylesheet" href="editor-assist.css">
-<script type="module" src="workspace.mjs"></script>
+<script type="module" src="workspace.mjs?v=aslq"></script>
 <script type="module" src="editor-assist.mjs"></script>
-<script type="module" src="ide.mjs"></script>
-<script src="playground.js" defer></script>
+<script type="module" src="ide.mjs?v=aslq"></script>
+<link rel="stylesheet" href="aslq.css"><script src="aslq-nav.js" defer></script><script src="playground.js?v=aslq" defer></script>
 <link rel="stylesheet" href="syntax.css?v=2"><script src="syntax.js?v=3" defer></script><link rel="stylesheet" href="type.css"></head>
-<body>
+<body class="aslq-ui">
 <a class="skip" href="#lab" data-t="skip">Перейти к редактору</a>
-<div class="ambient" aria-hidden="true"></div>
 <header class="top">
   <div class="wrap top-inner">
     <a class="brand" id="home-link" href="./"><img src="arsa.svg" alt="" width="40" height="40"><span>Arsa <strong>Mod</strong><small data-t="back">К документации</small></span></a>
+    <nav class="aslq-nav" aria-label="Инструменты" data-tool-label><a href="playground.html" data-tool="aslq">ASLQ</a><a href="rule-test.html" data-tool="rules">Проверка правил</a><a href="banner-editor.html" data-tool="banners">Шаблоны баннеров</a></nav>
     <div class="engine"><span class="led" id="engine-light"></span>WebAssembly <span id="engine-status" data-t="loading">Загрузка</span></div>
   </div>
 </header>
 <main class="wrap" id="lab">
   <section class="intro">
-    <p class="eyebrow" data-ws="eyebrow">ARSA LAB · РЕДАКТОР</p>
-    <h1>Playground<span>.</span></h1>
+    <h1>ASLQ</h1>
     <p data-t="intro">Проверяй команды ASL и схемы QSL до установки в бота. Код выполняется в браузере, без отправки в Telegram.</p>
   </section>
-  <nav class="lab-navigation" aria-label="Рабочие пространства" data-ws-aria="spaces">
-    <div role="tablist" id="modes" data-ws-aria="spaces">
-      <button type="button" role="tab" id="asl-tab" aria-selected="true" aria-controls="lab-surface" data-mode="asl"><span aria-hidden="true">{ }</span> ASL</button>
-      <button type="button" role="tab" id="qsl-tab" aria-selected="false" aria-controls="lab-surface" tabindex="-1" data-mode="qsl"><span aria-hidden="true">▤</span> QSL</button>
-      <button type="button" role="tab" id="both-tab" aria-selected="false" aria-controls="lab-surface" tabindex="-1" data-mode="both"><span aria-hidden="true">◫</span> ASL + QSL</button>
-      <button type="button" role="tab" id="rules-tab" aria-selected="false" aria-controls="rule-bench" tabindex="-1" data-mode="rules"><span aria-hidden="true">◆</span> <b data-ws="rules">Правила</b></button>
-    </div>
-  </nav>
-  <div role="tabpanel" aria-labelledby="asl-tab" id="lab-surface">
+  <div id="lab-surface" data-mode="both">
   <div class="workbench" id="bench">
     <div class="workspace-toolbar">
-      <div class="workspace-scene"><span class="workspace-icon" aria-hidden="true"></span><div><h2 id="workspace-name">Редактор ASL</h2><p id="workspace-hint">Команда, аргументы и фактический результат выполнения.</p></div></div>
+      <div class="workspace-scene visually-secondary"><span class="workspace-icon" aria-hidden="true"></span><div><h2 id="workspace-name">ASLQ</h2><p id="workspace-hint">Команда, аргументы и фактический результат выполнения.</p></div></div>
       <div class="workspace-tools">
         <div class="examples example-picker">
           <span id="examples-label" data-t="examples">Примеры</span>
@@ -66,9 +57,9 @@
           <span id="asl-caret" class="ide-caret" aria-hidden="true"></span>
           <label for="asl-args" class="field-head arguments"><span data-t="args">Аргументы вызова</span><code>/command …</code></label>
           <input id="asl-args" type="text" autocomplete="off" spellcheck="false" maxlength="4096" placeholder="/mul 6 7">
-          <label class="schema-check"><input type="checkbox" id="use-schema"><span data-t="attach">Подключить схему из вкладки QSL</span></label>
+          <label class="schema-check"><input type="checkbox" id="use-schema"><span data-t="attach">Использовать открытую схему QSL</span></label>
         </div>
-        <div id="qsl-panel" hidden>
+        <div id="qsl-panel">
           <label for="qsl-source" class="field-head"><span data-t="schema">Код схемы</span><code>schema.qsl</code></label>
           <div class="ide-editor-wrap"><pre class="ide-lines" id="qsl-lines" aria-hidden="true"></pre><div class="syntax-editor"><pre class="syntax-mirror" aria-hidden="true"></pre><textarea id="qsl-source" data-syntax="qsl" rows="10" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" maxlength="8192"></textarea></div></div>
           <span id="qsl-caret" class="ide-caret" aria-hidden="true"></span>
@@ -101,39 +92,7 @@
   </div>
   </div>
 
-<section class="sandbox" id="rule-bench" role="tabpanel" aria-labelledby="rules-tab" hidden>
-<header class="intro-small"><p class="eyebrow">ARSA LAB / 02 <span data-ide="4">Локальная модель</span></p><h2 id="rules-title" data-ide="3">Проверка правил</h2><p data-ide="5">Локальная модель, без сетевых запросов.</p></header>
-<details open><summary><b aria-hidden="true">01</b><span data-ide="6">Антифлуд</span></summary>
-<form class="policy-form" id="test-flood">
-  <p class="policy-tip" data-ide="13">По событию на строку. Формат: секунда, пробел, имя.</p>
-  <label><span data-ide="10">Лимит сообщений</span><input name="limit" type="number" min="1" max="100" value="3" required></label>
-  <label><span data-ide="11">Окно, с</span><input name="window" type="number" min=".1" max="3600" step=".1" value="5" required></label>
-  <label class="policy-tip"><span data-ide="12">События</span><textarea name="events" maxlength="4096" spellcheck="false" required>0 alex
-1 mira
-2 alex
-3 alex
-4 alex
-9 alex</textarea></label>
-  <div class="policy-controls"><button class="run" data-ide="9">Тестировать</button></div>
-  <output class="policy-result" aria-live="polite" hidden></output></form></details>
-<details><summary><b aria-hidden="true">02</b><span data-ide="7">Слова и фразы</span></summary>
-<form class="policy-form" id="test-words">
-  <p class="policy-tip" data-ide="16">Проверка целых слов без учёта регистра.</p>
-  <label><span data-ide="14">Слова и фразы</span><textarea name="phrases" maxlength="4096" spellcheck="false" required>red fox
-pine</textarea></label>
-  <label><span data-ide="15">Текст сообщения</span><textarea name="message" maxlength="4096" spellcheck="false" required>The red fox passed an alpine cottage.</textarea></label>
-  <div class="policy-controls"><button class="run" data-ide="9">Тестировать</button></div>
-  <output class="policy-result" aria-live="polite" hidden></output></form></details>
-<details><summary><b aria-hidden="true">03</b><span data-ide="8">Regexp для ссылок</span></summary>
-<form class="policy-form" id="test-regex">
-  <p class="policy-tip" data-ide="22">Проверка без открытия ссылок. Синтаксис браузера может отличаться от синтаксиса бота.</p>
-  <label><span data-ide="17">Шаблон</span><input name="pattern" maxlength="256" value="(^|\.)example\.org$" spellcheck="false" required></label>
-  <label><span data-ide="18">Цель проверки</span><select name="target"><option value="host" data-ide="19">Имя хоста</option><option value="url" data-ide="20">Полный URL</option></select></label>
-  <label class="policy-tip"><span data-ide="21">HTTP(S)-ссылки</span><textarea name="urls" maxlength="8192" spellcheck="false" required>https://docs.example.org/guide
-https://example.com/about</textarea></label>
-  <div class="policy-controls"><button class="run" data-ide="9">Тестировать</button></div>
-  <output class="policy-result" aria-live="polite" hidden></output></form></details>
-</section>
+
 
   <noscript><p>Playground requires JavaScript and WebAssembly.</p></noscript>
 </main>

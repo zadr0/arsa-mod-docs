@@ -27,10 +27,12 @@ const words = locale[lang];
 const t = (key) => words[keys.indexOf(key)] ?? locale.en[keys.indexOf(key)] ?? key;
 const qs = (selector) => document.querySelector(selector);
 const $ = (id) => document.getElementById(id);
+const locationParams = new URLSearchParams(location.search);
+const legacyRules = locationParams.get('mode') === 'rules' || location.hash === '#rule-bench';
+if (legacyRules) location.replace('rule-test.html?lang=' + encodeURIComponent(lang) + '#rule-bench');
 document.documentElement.lang = lang === 'pt-br' ? 'pt-BR' : lang;
 for (const el of document.querySelectorAll('[data-t]')) el.textContent = t(el.dataset.t);
-$('home-link').href = lang === 'ru' ? './' : lang + '.html';
-$('modes').setAttribute('aria-label', 'ASL / QSL');
+$('home-link').href = lang === 'ru' ? 'docs.html' : 'docs-' + lang + '.html';
 $('examples').setAttribute('aria-label', t('examples'));
 if (/Mac|iPhone|iPad/.test(navigator.platform)) $('modifier').textContent = '⌘';
 
@@ -52,7 +54,8 @@ const [aslSource,qslSource,args,useSchema,runButton,resetButton,exampleSelect] =
 const [state,message,returned,fields,fieldsWrap,locate] = ['state','message','returned','fields','fields-wrap','locate'].map($);
 const engineStatus = $('engine-status'), engineLight = $('engine-light');
 const encoder = new TextEncoder(), decoder = new TextDecoder();
-let engine, mode = 'asl', locationHint, exampleSchema = null;
+let engine, locationHint, exampleSchema = null;
+const mode = 'both';
 const outputs = new Map();
 
 function populateExamples() {
@@ -84,7 +87,6 @@ function resetOutput() {
  document.dispatchEvent(new CustomEvent('arsa:trace',{detail:null}));
 }
 
-const modes = ['asl','qsl','both','rules'];
 const dualAction = {
  ru:['Запустить ASL','Проверить QSL','Использовать открытую схему QSL при запуске ASL'],
  en:['Run ASL','Check QSL','Use the open QSL schema when running ASL'],
@@ -94,41 +96,20 @@ const dualAction = {
  'pt-br':['Executar ASL','Validar QSL','Usar o esquema QSL aberto ao executar ASL']
 }[lang];
 const validateBoth = $('validate-both');
-function tab(next, focus = false, retain = false, reflect = true) {
- if (!modes.includes(next)) return;
- mode = next;
- for (const name of modes) {
-  const button = $(name + '-tab');
-  button.setAttribute('aria-selected', String(name === next));
-  button.tabIndex = name === next ? 0 : -1;
-  if (name==='asl'||name==='qsl') $(name+'-panel').hidden = next!=='both' && name!==next;
- }
- $('lab-surface').hidden = mode === 'rules';
- $('rule-bench').hidden = mode !== 'rules';
- if (mode !== 'rules') {
-  $('lab-surface').setAttribute('aria-labelledby', mode + '-tab');
-  $('lab-surface').dataset.mode = mode;
-  runButton.textContent = mode === 'both' ? dualAction[0] : t(mode === 'asl' ? 'run' : 'validate');
-  validateBoth.textContent = dualAction[1];
-  validateBoth.hidden = mode !== 'both';
-  resetButton.hidden = mode === 'qsl';
-  $('editor-actions').hidden = mode === 'qsl';
-  schemaLabel();
-  document.querySelector('[data-t="schemaHint"]').textContent = mode === 'both' ? dualAction[2] + '.' : t('schemaHint');
-  populateExamples();
-  if (!retain) {
-   const result = outputs.get(mode);
-   if (result) showResult(result); else resetOutput();
-  }
-  document.dispatchEvent(new Event('arsa:refresh-syntax'));
- }
+function initWorkspace() {
+ runButton.textContent = dualAction[0];
+ validateBoth.textContent = dualAction[1];
+ validateBoth.hidden = false;
+ schemaLabel();
+ document.querySelector('[data-t="schemaHint"]').textContent = ({
+  ru:'Схему можно проверить отдельно или подключить к команде.',en:'Validate the schema on its own or use it when running the command.',
+  es:'Valida el esquema por separado o úsalo para ejecutar el comando.',de:'Schema einzeln prüfen oder beim Ausführen des Befehls einbinden.',
+  fr:'Validez le schéma seul ou utilisez-le pour lancer la commande.','pt-br':'Valide o esquema separadamente ou use-o para executar o comando.'
+ })[lang];
+ populateExamples();
+ resetOutput();
+ document.dispatchEvent(new Event('arsa:refresh-syntax'));
  document.dispatchEvent(new CustomEvent('arsa:mode',{detail:mode}));
- if (reflect) {
-  const url = new URL(location.href);
-  url.searchParams.set('mode',mode);
-  history.replaceState(null,'',url);
- }
- if (focus) $(mode + '-tab').focus();
 }
 
 function schemaLabel() {
@@ -210,7 +191,7 @@ function showResult(result) {
 }
 
 function execute(requested = mode) {
- if (!engine || mode === 'rules') return;
+ if (!engine || legacyRules) return;
  try {
   const request = requested === 'reset' ? {mode:'reset'} : requested === 'qsl'
    ? {mode:'schema',schema:qslSource.value}
@@ -227,16 +208,6 @@ function execute(requested = mode) {
  }
 }
 
-for (const button of document.querySelectorAll('[data-mode]')) {
- button.addEventListener('click', () => tab(button.dataset.mode));
- button.addEventListener('keydown', (e) => {
-  if (!['ArrowLeft','ArrowRight','Home','End'].includes(e.key)) return;
-  e.preventDefault();
-  const offset = e.key === 'ArrowRight' ? 1 : modes.length - 1;
-  tab(e.key === 'Home' ? modes[0] : e.key === 'End' ? modes.at(-1)
-   : modes[(modes.indexOf(button.dataset.mode) + offset) % modes.length],true);
- });
-}
 exampleSelect.addEventListener('change', () => applyExample(exampleSelect.value));
 runButton.addEventListener('click', () => execute());
 resetButton.addEventListener('click', () => execute('reset'));
@@ -244,8 +215,6 @@ validateBoth.addEventListener('click',()=>execute('qsl'));
 locate.addEventListener('click', () => {
  if (!locationHint) return;
  const {editor,index} = locationHint;
- if (editor === qslSource && mode !== 'qsl' && mode !== 'both') tab('qsl',false,true);
- if (editor === aslSource && mode !== 'asl' && mode !== 'both') tab('asl',false,true);
  editor.focus();
  editor.setSelectionRange(index, Math.min(index + 1, editor.value.length));
 });
@@ -262,12 +231,11 @@ for (const input of [aslSource,args,qslSource,useSchema]) input.addEventListener
 });
 
 qslSource.value = wallet;
-const initialMode = new URLSearchParams(location.search).get('mode') ?? (location.hash === '#rule-bench' ? 'rules' : null);
-tab('asl',false,false,false);
-applyExample('multiply');
-if (initialMode === 'qsl' || initialMode === 'rules' || initialMode === 'both') tab(initialMode,false,false,false);
+initWorkspace();
+applyExample('asl:multiply');
 (async () => {
  try {
+  if (legacyRules) return;
   const response = await fetch('playground.wasm');
   if (!response.ok) throw new Error('WASM unavailable');
   const {instance} = await WebAssembly.instantiate(await response.arrayBuffer(),{});

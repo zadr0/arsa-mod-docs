@@ -6,7 +6,8 @@
  const all = sel => [...surface.querySelectorAll(sel)];
  const {packs,text}=JSON.parse(pick('[data-circuit-data]').textContent);
  const media=matchMedia('(prefers-reduced-motion: reduce)');
- const modes=all('[data-circuit-mode]'),cases=all('[data-circuit-case]'),cards=all('[data-circuit-step-card]');
+ const modes=all('[data-circuit-mode]'),scenario=pick('[data-circuit-case-select]'),cards=all('[data-circuit-step-card]');
+ if(!scenario)return; // A cached reader may still contain the previous controls.
  const play=pick('[data-circuit-play]'),step=pick('[data-circuit-next]'),reset=pick('[data-circuit-reset]');
  const live=pick('[data-circuit-status]');
  let route=0,branch=0,progress=0,previous=null,playing=false,frame=0,drawn='';
@@ -27,7 +28,10 @@
    if(i===at)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current');
   });
   const prefix=phase==='ready'?text.ready:phase==='playing'?text.running:phase==='done'?text.done:text.pause;
-  live.textContent=prefix+' · '+text.stage+' '+(at+1)+'/3';
+  reset.disabled=phase==='ready';
+  live.replaceChildren();
+  const spoken=document.createElement('span');spoken.className='visually-hidden';spoken.textContent=prefix+' · '+text.stage+' ';
+  live.append(spoken,document.createTextNode((at+1)+' / 3'));
  }
  function stop(){playing=false;previous=null;if(frame)cancelAnimationFrame(frame);frame=0;}
  function select(mode,name){
@@ -35,7 +39,8 @@
   const own=packs[route];
   surface.dataset.route=own.key;surface.dataset.branch=String(branch);
   modes.forEach((el,i)=>el.setAttribute('aria-pressed',String(i===route)));
-  cases.forEach((el,i)=>{el.textContent=own.names[i];el.setAttribute('aria-pressed',String(i===branch));});
+  Array.from(scenario.options).forEach((option,i)=>{option.textContent=own.names[i];});
+  scenario.selectedIndex=branch;
   cards.forEach((el,i)=>{
    el.querySelector('path').setAttribute('d',i===2?own.ends[branch]:own.icons[i]);
    el.querySelector('strong').textContent=own.steps[branch][i][0];
@@ -60,7 +65,7 @@
  step.addEventListener('click',advance);
  reset.addEventListener('click',()=>{stop();progress=0;paint();});
  modes.forEach((el,i)=>el.addEventListener('click',()=>select(i,0)));
- cases.forEach((el,i)=>el.addEventListener('click',()=>select(route,i)));
+ scenario.addEventListener('change',()=>select(route,scenario.selectedIndex));
  document.addEventListener('visibilitychange',()=>{if(playing&&document.hidden){stop();paint();}});
  media.addEventListener?.('change',()=>{if(playing&&media.matches){stop();paint();}});
  select(0,0);

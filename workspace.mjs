@@ -34,7 +34,7 @@ function cleaned(v,m){
 }
 let stored={};
 try{stored=JSON.parse(localStorage.getItem(storageKey)||'{}')||{};}catch{}
-let mode='asl', state={asl:cleaned(stored.asl,'asl'),qsl:cleaned(stored.qsl,'qsl'),both:cleaned(stored.both,'both')};
+let mode='both', state={asl:cleaned(stored.asl,'asl'),qsl:cleaned(stored.qsl,'qsl'),both:cleaned(stored.both,'both')};
 let drag=null;
 function save(){try{localStorage.setItem(storageKey,JSON.stringify(state));}catch{}}
 function resize(value){
@@ -61,7 +61,7 @@ function swap(from,to,focus){
 function selectMode(next){
  mode=next;
  if(mode==='rules')return;
- $('workspace-name').textContent=mode==='both'?(bothNames[lang]||bothNames.en)[0]:t[mode];
+ $('workspace-name').textContent=mode==='both'?'ASLQ':t[mode];
  $('workspace-hint').textContent=mode==='both'?(bothNames[lang]||bothNames.en)[1]:t[mode+'Hint'];
  arrange();
 }
@@ -155,4 +155,4 @@ function renderTrace(result){
 }
 document.addEventListener('arsa:trace',e=>renderTrace(e.detail));
 document.addEventListener('arsa:mode',e=>selectMode(e.detail));
-selectMode(document.querySelector('[data-mode][aria-selected=true]')?.dataset.mode||'asl');
+selectMode(document.querySelector('[data-mode][aria-selected=true]')?.dataset.mode||'both');

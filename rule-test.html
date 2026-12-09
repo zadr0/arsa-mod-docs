@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#13101c"><meta name="description" content="Проверка правил Arsa Mod">
+<title>Arsa Mod · Проверка правил</title>
+<link rel="icon" type="image/svg+xml" href="arsa.svg">
+<link rel="stylesheet" href="playground.css">
+<link rel="stylesheet" href="ide.css">
+<link rel="stylesheet" href="workspace.css">
+<link rel="stylesheet" href="dual-workspace.css">
+<link rel="stylesheet" href="type.css"><link rel="stylesheet" href="aslq.css"><script src="aslq-nav.js" defer></script><script type="module" src="ide.mjs?v=aslq"></script></head><body class="aslq-ui"><a class="skip" href="#rule-bench" data-tool-skip>К проверке правил</a><header class="top"><div class="wrap top-inner"><a class="brand" id="home-link" href="docs.html"><img src="arsa.svg" alt="" width="32" height="32"><span>Arsa <strong>Mod</strong></span></a><nav class="aslq-nav" aria-label="Инструменты" data-tool-label><a href="playground.html" data-tool="aslq">ASLQ</a><a href="rule-test.html" data-tool="rules">Проверка правил</a><a href="banner-editor.html" data-tool="banners">Шаблоны баннеров</a></nav></div></header><main class="wrap" id="lab"><section class="sandbox" id="rule-bench" aria-labelledby="rules-title">
+<header class="intro-small"><h1 id="rules-title" data-ide="3">Проверка правил</h1><p data-ide="5">Локальная модель, без сетевых запросов.</p></header>
+<details open><summary><span data-ide="6">Антифлуд</span></summary>
+<form class="policy-form" id="test-flood">
+  <p class="policy-tip" data-ide="13">По событию на строку. Формат: секунда, пробел, имя.</p>
+  <label><span data-ide="10">Лимит сообщений</span><input name="limit" type="number" min="1" max="100" value="3" required></label>
+  <label><span data-ide="11">Окно, с</span><input name="window" type="number" min=".1" max="3600" step=".1" value="5" required></label>
+  <label class="policy-tip"><span data-ide="12">События</span><textarea name="events" maxlength="4096" spellcheck="false" required>0 alex
+1 mira
+2 alex
+3 alex
+4 alex
+9 alex</textarea></label>
+  <div class="policy-controls"><button class="run" data-ide="9">Тестировать</button></div>
+  <output class="policy-result" aria-live="polite" hidden></output></form></details>
+<details><summary><span data-ide="7">Слова и фразы</span></summary>
+<form class="policy-form" id="test-words">
+  <p class="policy-tip" data-ide="16">Проверка целых слов без учёта регистра.</p>
+  <label><span data-ide="14">Слова и фразы</span><textarea name="phrases" maxlength="4096" spellcheck="false" required>red fox
+pine</textarea></label>
+  <label><span data-ide="15">Текст сообщения</span><textarea name="message" maxlength="4096" spellcheck="false" required>The red fox passed an alpine cottage.</textarea></label>
+  <div class="policy-controls"><button class="run" data-ide="9">Тестировать</button></div>
+  <output class="policy-result" aria-live="polite" hidden></output></form></details>
+<details><summary><span data-ide="8">Regexp для ссылок</span></summary>
+<form class="policy-form" id="test-regex">
+  <p class="policy-tip" data-ide="22">Проверка без открытия ссылок. Синтаксис браузера может отличаться от синтаксиса бота.</p>
+  <label><span data-ide="17">Шаблон</span><input name="pattern" maxlength="256" value="(^|\.)example\.org$" spellcheck="false" required></label>
+  <label><span data-ide="18">Цель проверки</span><select name="target"><option value="host" data-ide="19">Имя хоста</option><option value="url" data-ide="20">Полный URL</option></select></label>
+  <label class="policy-tip"><span data-ide="21">HTTP(S)-ссылки</span><textarea name="urls" maxlength="8192" spellcheck="false" required>https://docs.example.org/guide
+https://example.com/about</textarea></label>
+  <div class="policy-controls"><button class="run" data-ide="9">Тестировать</button></div>
+  <output class="policy-result" aria-live="polite" hidden></output></form></details>
+</section></main></body></html>

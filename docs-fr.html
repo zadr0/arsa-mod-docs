@@ -8,6 +8,9 @@
 <link rel="icon" type="image/svg+xml" href="arsa.svg">
 <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="glass.css"><link rel="stylesheet" href="reading.css"><link rel="stylesheet" href="identity.css"><script src="app.js" defer></script><script src="studio.js" defer></script>
 <link rel="stylesheet" href="pricing.css"><link rel="stylesheet" href="reference.css"><link rel="stylesheet" href="syntax.css?v=2"><script src="syntax.js?v=4" defer></script><link rel="stylesheet" href="guide-depth.css"><link rel="stylesheet" href="runtime-faq.css?v=2"><link rel="alternate" hreflang="ru" href="docs.html"><link rel="alternate" hreflang="en" href="docs-en.html"><link rel="alternate" hreflang="es" href="docs-es.html"><link rel="alternate" hreflang="de" href="docs-de.html"><link rel="alternate" hreflang="fr" href="docs-fr.html"><link rel="alternate" hreflang="pt-BR" href="docs-pt-br.html"><link rel="stylesheet" href="welcome.css"><script src="guide-boot.js"></script><script src="guide-flow.js" defer></script><link rel="stylesheet" href="type.css"><link rel="stylesheet" href="demo.css"><script src="demo.js" defer></script><link rel="stylesheet" href="engine.css"><link rel="stylesheet" href="engine-circuit.css?v=aligned-flow"><script src="engine-circuit.js?v=icon-flow" defer></script>
+<!-- arsa-motion:head -->
+<link rel="stylesheet" href="field-notes.css"><script src="field-notes.js" defer></script>
+<!-- /arsa-motion:head -->
 </head>
 <body class="guide-page" data-flow="{&quot;previous&quot;: &quot;Section précédente&quot;, &quot;next&quot;: &quot;Section suivante&quot;, &quot;toc&quot;: &quot;Sur cette page&quot;}" data-local="{&quot;copy&quot;: &quot;Copier&quot;, &quot;closeMenu&quot;: &quot;Fermer le menu&quot;, &quot;openMenu&quot;: &quot;Ouvrir le menu&quot;, &quot;noResults&quot;: &quot;Aucun résultat. Essaie un nom de section ou de commande.&quot;, &quot;copied&quot;: &quot;Copié&quot;, &quot;select&quot;: &quot;Texte sélectionné. Appuie sur Ctrl+C ou ⌘C.&quot;, &quot;schema&quot;: &quot;SCHÉMA QSL&quot;, &quot;unavailable&quot;: &quot;Impossible de charger les commandes. Télécharge le fichier ci-dessus.&quot;}">
 <a class="skip" href="#main">Aller au contenu</a>
@@ -59,7 +62,10 @@
  <section id="filters" data-search="filtres liens flood spam arnaque 18+ images spoiler hooks automodération">
   <div class="section-label">GUIDE</div><h2>Modération automatique</h2>
   <div class="automod-cases" id="examples"><p>Chaque exemple isole une règle dans un supergroupe de test. Un membre ordinaire envoie les messages. Le bot ne répond pas publiquement ; si un hook est configuré, consulte le journal.</p>
-  <details class="demo-case guide-disclosure" id="auto-rate" data-toc="Fréquence des messages" name="arsa-moderation" open>
+  <!-- arsa-motion:trace -->
+<aside class="trace-primer" aria-label="Lire l’exemple"><div class="trace-sequence" aria-label="Étapes de traitement"><span>Message</span><i aria-hidden="true">→</i><span>Règle</span><i aria-hidden="true">→</i><span>Résultat</span></div><a href="#jpeg-lab">Ouvrir le laboratoire JPEG<i class="field-chevron" aria-hidden="true"></i></a></aside>
+<!-- /arsa-motion:trace -->
+<details class="demo-case guide-disclosure" id="auto-rate" data-toc="Fréquence des messages" name="arsa-moderation" open>
    <summary><span class="demo-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16v-4m5 4V8m5 8V5m4 11V9"/></svg></span><span class="disclosure-label"><strong>Fréquence des messages</strong><small>Limite la fréquence d’envoi d’un membre.</small></span><span class="demo-expand" aria-hidden="true"></span></summary>
    <div class="demo-case-body">
     <div class="demo-description">
@@ -321,6 +327,9 @@ cmd &quot;score&quot; {
  </section>
  <section id="engine" data-search="Arsa engine engineering runtime pipeline benchmark QSL IDE">
 <div class="section-label">ARSA ENGINE</div><h2>Dans le moteur</h2>
+<!-- arsa-motion:engine-lead -->
+<p class="field-lead">Suis un événement de la réception du message au résultat du contrôle.</p>
+<!-- /arsa-motion:engine-lead -->
 <div class="engine-circuit" id="engine-simulations" data-circuit data-route="mod" data-phase="ready">
   <script type="application/json" data-circuit-data>{"packs":[{"key":"mod","title":"Automodération","names":["Message ordinaire","Règle déclenchée"],"steps":[[["Message","Texte reçu"],["Vérifier la règle","Aucun résultat"],["Laisser dans le chat","Le message reste intact"]],[["Message","Texte reçu"],["Vérifier la règle","Règle déclenchée"],["Supprimer","Aucune réponse dans le chat"]]],"icons":["M4 5h16v12H9l-5 4z M8 9h8m-8 4h5","M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z M9 12l2 2 4-5"],"ends":["M5 12l4 4L19 6","M6 6l12 12M18 6L6 18"]},{"key":"asl","title":"ASL et QSL","names":["Lire un champ","Refuser l’écriture"],"steps":[[["Commande","/balance"],["Lecture selon le schéma","Champ coins lu"],["Réponse","12"]],[["Commande","/setcoins 120"],["Vérifier le schéma","Le champ coins accepte 0–100"],["Refuser l’écriture","Valeur précédente conservée"]]],"icons":["M8 5l-5 7 5 7m8-14 5 7-5 7m-2-15-4 16","M5 6c0-4 14-4 14 0v12c0 4-14 4-14 0z m0 1c0 4 14 4 14 0M5 12c0 4 14 4 14 0"],"ends":["M5 12l4 4L19 6","M6 6l12 12M18 6L6 18"]},{"key":"send","title":"File de sortie","names":["Traiter par priorité","Telegram demande d’attendre"],"steps":[[["En file","Suppression et rapport"],["Choisir une tâche","La suppression est prioritaire"],["Envoyer","Le rapport reste en file"]],[["En file","Tâche prête à partir"],["Limite API","Telegram renvoie retry_after"],["Réessayer plus tard","La tâche patiente jusqu’au créneau"]]],"icons":["M4 5h16M4 12h13M4 19h9","M4 6h11m-4-4 4 4-4 4M20 18H9m4-4-4 4 4 4"],"ends":["M3 11l17-7-6 17-4-7zM10 14L20 4","M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0"]}],"text":{"start":"Démarrer","resume":"Continuer","replay":"Rejouer","pause":"Pause","ready":"En pause","running":"En cours","done":"Terminé","stage":"Étape"}}</script>
   <div class="cc-layout">
@@ -338,7 +347,39 @@ cmd &quot;score&quot; {
   </div>
   <p class="cc-footer"><i aria-hidden="true"></i><span>L’animation montre l’ordre des étapes, pas leur durée.</span></p>
 </div>
-<div class="engine-notes"><article><span aria-hidden="true">A / B</span><h3>Comment les changements sont vérifiés</h3><p>On rejoue les mêmes événements sur deux versions et on compare les décisions, le coût CPU par événement et les latences élevées. Accélérer une fonction isolée ne prouve pas que le bot est plus rapide.</p></article><article><span aria-hidden="true">QSL</span><h3>Données décrites par un schéma</h3><p>QSL définit les noms, types et limites des champs. Le laboratoire permet de tester un schéma et une commande sans accéder aux données du groupe.</p></article></div>
+<!-- arsa-motion:lab -->
+<article class="jpeg-lab" id="jpeg-lab" aria-labelledby="jpeg-lab-title">
+  <div class="lab-kicker"><span class="lab-index">02</span><span>Laboratoire image</span><span class="lab-badge">Expérience · inactive dans le bot</span></div>
+  <h3 id="jpeg-lab-title">Deux chemins pour un JPEG</h3>
+  <p class="lab-lead">Une grande photo ne doit pas nécessairement tenir en mémoire d’un seul bloc. Le décodage par bandes produit la même grille de 32 × 32 pour comparer les images. Les règles de détection ne changent pas.</p>
+  <figure class="lab-figure" aria-label="Schéma : l’image entière et les bandes aboutissent à la même grille de traits.">
+    <svg class="lab-art" viewBox="0 0 560 122" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+ <defs>
+  <linearGradient id="lab-moon" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#e7cfee"/><stop offset="1" stop-color="#a277b1"/></linearGradient>
+  <linearGradient id="lab-land" y2="1" x2="1"><stop stop-color="#9276ab"/><stop offset="1" stop-color="#473657"/></linearGradient>
+  <pattern id="lab-grid" width="7" height="7" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="4" height="4" rx="1" fill="#bca0cc"/></pattern>
+ </defs>
+ <g class="lab-gridlines"><path d="M14 25H546M14 61H546M14 97H546M86 12V110M210 12V110M351 12V110M478 12V110"/></g>
+ <g class="lab-traces"><path class="lab-wire" d="M94 61h39c22 0 20-27 50-27h185c26 0 23 27 51 27h43"/><path class="lab-wire striped" d="M94 61h39c22 0 20 27 50 27h185c26 0 23-27 51-27h43"/>
+ <path class="lab-signal native" pathLength="100" d="M94 61h39c22 0 20-27 50-27h185c26 0 23 27 51 27h43"/><path class="lab-signal stripes" pathLength="100" d="M94 61h39c22 0 20 27 50 27h185c26 0 23-27 51-27h43"/></g>
+ <g transform="translate(34 35)"><rect x="0" y="0" width="57" height="51" rx="8" fill="#211c2b" stroke="#766184"/><circle cx="40" cy="15" r="5.6" fill="url(#lab-moon)"/><path d="M4 40 19 20l11 14 6-7 17 13v5H4z" fill="url(#lab-land)"/><path d="m8 38 11-15 8 9" fill="none" stroke="#caaedb" stroke-width="1.4"/></g>
+ <g transform="translate(248 21)" class="lab-frame"><rect width="48" height="26" rx="4" fill="#2d2536" stroke="#a68db5"/><path d="m5 20 10-13 7 8 5-5 13 10z" fill="#8c739e"/><circle cx="33" cy="8" r="2.6" fill="#d9bde4"/></g>
+ <g transform="translate(247 74)" class="lab-strips" fill="none" stroke-linecap="round"><path d="M2 3h47M2 9h47M2 15h47M2 21h47" stroke="#766284" stroke-width="3"/><path class="lab-scan" d="M2 15h47" stroke="#d7b1e3" stroke-width="3"/></g>
+ <g transform="translate(467 36)"><rect x="-3" y="-1" width="51" height="50" rx="8" fill="#211b2a" stroke="#85758e"/><rect x="3" y="4" width="39" height="39" rx="2" fill="url(#lab-grid)"/></g>
+ <g fill="#b69dc2"><circle cx="96" cy="61" r="3"/><circle cx="459" cy="61" r="3"/></g>
+</svg>
+    <figcaption><span><i class="lab-key hybrid" aria-hidden="true"></i>Image entière</span><span><i class="lab-key striped" aria-hidden="true"></i>Bandes</span><span>Grille de traits <b>32 × 32</b></span><button type="button" hidden data-lab-toggle class="lab-motion-toggle"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="lab-pause-icon" d="M8 6v12m8-12v12"/><path class="lab-play-icon" d="m8 5 10 7-10 7z"/></svg><span></span></button></figcaption>
+  </figure>
+  <fieldset class="lab-budget">
+    <legend>Comparer les budgets de réservation</legend>
+    <input type="radio" name="jpeg-budget" id="jpeg-b16" value="16" aria-controls="jpeg-result-16" checked><label for="jpeg-b16">16 Mio</label>
+    <input type="radio" name="jpeg-budget" id="jpeg-b10" value="10" aria-controls="jpeg-result-10"><label for="jpeg-b10">10 Mio</label>
+    <div id="jpeg-result-16" class="lab-result result-16"><table><caption class="visually-hidden">16 Mio</caption><thead><tr><th scope="col"><span class="visually-hidden">Mesure</span></th><th scope="col"><i class="lab-key hybrid" aria-hidden="true"></i>Hybride</th><th scope="col"><i class="lab-key striped" aria-hidden="true"></i>Bandes si possible</th></tr></thead><tbody><tr><th scope="row">Images/s</th><td>556<small></small></td><td>452<small></small></td></tr><tr><th scope="row">Latence p99</th><td>28,6<small>ms</small></td><td>48,7<small>ms</small></td></tr><tr><th scope="row">Pic de RSS</th><td>28,3<small>Mio</small></td><td>27,7<small>Mio</small></td></tr></tbody></table><p class="lab-verdict">À 16 Mio, l’hybride a traité plus d’images, au prix d’un pic mémoire légèrement supérieur.</p></div><div id="jpeg-result-10" class="lab-result result-10"><table><caption class="visually-hidden">10 Mio</caption><thead><tr><th scope="col"><span class="visually-hidden">Mesure</span></th><th scope="col"><i class="lab-key hybrid" aria-hidden="true"></i>Hybride</th><th scope="col"><i class="lab-key striped" aria-hidden="true"></i>Bandes si possible</th></tr></thead><tbody><tr><th scope="row">Images/s</th><td>339<small></small></td><td>423<small></small></td></tr><tr><th scope="row">Latence p99</th><td>66,6<small>ms</small></td><td>42,0<small>ms</small></td></tr><tr><th scope="row">Pic de RSS</th><td>28,5<small>Mio</small></td><td>19,1<small>Mio</small></td></tr></tbody></table><p class="lab-verdict">À 10 Mio, les bandes ont gagné : meilleur débit, latence p99 plus faible et pic mémoire plus bas.</p></div>
+  </fieldset>
+  <details class="lab-method"><summary>Que mesure ce test ?<i class="field-chevron" aria-hidden="true"></i></summary><div><p>Douze JPEG sur quatre cœurs logiques Xeon. L’hybride conserve le décodeur natif pour les petites images et traite par bandes les JPEG séquentiels compatibles à partir de 2 Mio de pixels décodés. L’autre profil traite tous les JPEG compatibles par bandes.</p><p>La réservation ne limite que la mémoire comptabilisée pour les tâches. Le RSS mesure tout le processus et peut dépasser ce plafond. Ce sont des résultats de laboratoire, pas le débit garanti du bot.</p><p>Un JPEG progressif ou une ancienne empreinte peut nécessiter une image entière. La tâche attend que la mémoire se libère. Si aucun chemin ne convient, le résultat est « non vérifié », jamais « aucune correspondance ».</p></div></details>
+</article>
+<!-- /arsa-motion:lab -->
+<div class="engine-notes"><article><span aria-hidden="true">A / B</span><h3>Comment les changements sont vérifiés</h3><p>On rejoue les mêmes événements sur deux versions et on compare les décisions, le coût CPU par événement et les latences élevées. Accélérer une fonction isolée ne prouve pas que le bot est plus rapide.</p></article><article><span aria-hidden="true">QSL</span><h3>Données décrites par un schéma</h3><p>Quick Schema Language (QSL) a été créé par le développeur d’Arsa Mod. Il décrit les noms, les types et les limites des champs pour ASL. Le playground permet de modifier un schéma sans accéder aux données d’un groupe.</p></article></div>
 <div class="engine-links"><a href="playground.html?lang=fr">Ouvrir le mini-IDE <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12l8-8M5 4h7v7"/></svg></a><a href="playground.html?lang=fr&amp;mode=rules#rule-bench">Tester des règles <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12l8-8M5 4h7v7"/></svg></a></div>
 </section>
 <section id="faq" data-search="erreur faq import inconnu ne répond pas aide">

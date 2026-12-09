@@ -95,14 +95,16 @@ function showGuide(go) {
   if (index>0) paginator.append(pager(chapters[index-1],pageFlow.previous,"prev"));
   if (index+1<chapters.length) paginator.append(pager(chapters[index+1],pageFlow.next,"next"));
   if (go) requestAnimationFrame(() => {
-    const heading=subtopic?.matches('details') ? subtopic.querySelector('summary') : subtopic || chapters[index].querySelector('h2');
+    const heading=subtopic?.matches('details') ? subtopic.querySelector('summary')
+      : subtopic?.matches('.jpeg-lab') ? subtopic.querySelector('h3')
+      : subtopic || chapters[index].querySelector('h2');
     heading.tabIndex=-1;
     heading.focus({preventScroll:true});
     (subtopic || chapters[index]).scrollIntoView({block:'start',behavior:'instant'});
   });
 }
 addEventListener('hashchange', () => showGuide(true));
-showGuide(docIds.has(location.hash.slice(1)) || ['#forge','#examples'].includes(location.hash) || /^#(?:auto|ref|topic)-/.test(location.hash));
+showGuide(docIds.has(location.hash.slice(1)) || ['#forge','#examples','#jpeg-lab','#engine-simulations'].includes(location.hash) || /^#(?:auto|ref|topic)-/.test(location.hash));
 const request = new URL(location.href);
 if (request.searchParams.get('search')==='1') {
   request.searchParams.delete('search');

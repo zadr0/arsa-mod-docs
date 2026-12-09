@@ -8,6 +8,9 @@
 <link rel="icon" type="image/svg+xml" href="arsa.svg">
 <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="glass.css"><link rel="stylesheet" href="reading.css"><link rel="stylesheet" href="identity.css"><script src="app.js" defer></script><script src="studio.js" defer></script>
 <link rel="stylesheet" href="pricing.css"><link rel="stylesheet" href="reference.css"><link rel="stylesheet" href="syntax.css?v=2"><script src="syntax.js?v=4" defer></script><link rel="stylesheet" href="guide-depth.css"><link rel="stylesheet" href="runtime-faq.css?v=2"><link rel="alternate" hreflang="ru" href="docs.html"><link rel="alternate" hreflang="en" href="docs-en.html"><link rel="alternate" hreflang="es" href="docs-es.html"><link rel="alternate" hreflang="de" href="docs-de.html"><link rel="alternate" hreflang="fr" href="docs-fr.html"><link rel="alternate" hreflang="pt-BR" href="docs-pt-br.html"><link rel="stylesheet" href="welcome.css"><script src="guide-boot.js"></script><script src="guide-flow.js" defer></script><link rel="stylesheet" href="type.css"><link rel="stylesheet" href="demo.css"><script src="demo.js" defer></script><link rel="stylesheet" href="engine.css"><link rel="stylesheet" href="engine-circuit.css?v=aligned-flow"><script src="engine-circuit.js?v=icon-flow" defer></script>
+<!-- arsa-motion:head -->
+<link rel="stylesheet" href="field-notes.css"><script src="field-notes.js" defer></script>
+<!-- /arsa-motion:head -->
 </head>
 <body class="guide-page" data-flow="{&quot;previous&quot;: &quot;Previous section&quot;, &quot;next&quot;: &quot;Next section&quot;, &quot;toc&quot;: &quot;On this page&quot;}" data-local="{&quot;copy&quot;: &quot;Copy&quot;, &quot;closeMenu&quot;: &quot;Close menu&quot;, &quot;openMenu&quot;: &quot;Open menu&quot;, &quot;noResults&quot;: &quot;No results. Try a section or command name.&quot;, &quot;copied&quot;: &quot;Copied&quot;, &quot;select&quot;: &quot;Text selected. Press Ctrl+C or ⌘C.&quot;, &quot;schema&quot;: &quot;QSL SCHEMA&quot;, &quot;unavailable&quot;: &quot;Could not load the commands. Download the file above.&quot;}">
 <a class="skip" href="#main">Skip to content</a>
@@ -59,7 +62,10 @@
  <section id="filters" data-search="filters links flood spam scam adult images spoiler hooks automod auto moderation">
   <div class="section-label">GUIDE</div><h2>Automated moderation</h2>
   <div class="automod-cases" id="examples"><p>Each example isolates one rule in a test supergroup. A regular member sends the messages, not an admin. Deletes have no public bot reply; check the log if a hook is connected.</p>
-  <details class="demo-case guide-disclosure" id="auto-rate" data-toc="Message rate" name="arsa-moderation" open>
+  <!-- arsa-motion:trace -->
+<aside class="trace-primer" aria-label="Reading a trace"><div class="trace-sequence" aria-label="Processing stages"><span>Message</span><i aria-hidden="true">→</i><span>Rule check</span><i aria-hidden="true">→</i><span>Outcome</span></div><a href="#jpeg-lab">Go to the JPEG lab<i class="field-chevron" aria-hidden="true"></i></a></aside>
+<!-- /arsa-motion:trace -->
+<details class="demo-case guide-disclosure" id="auto-rate" data-toc="Message rate" name="arsa-moderation" open>
    <summary><span class="demo-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16v-4m5 4V8m5 8V5m4 11V9"/></svg></span><span class="disclosure-label"><strong>Message rate</strong><small>Limits how fast one member can post.</small></span><span class="demo-expand" aria-hidden="true"></span></summary>
    <div class="demo-case-body">
     <div class="demo-description">
@@ -321,6 +327,9 @@ cmd &quot;score&quot; {
  </section>
  <section id="engine" data-search="Arsa engine engineering runtime pipeline benchmark QSL IDE">
 <div class="section-label">ARSA ENGINE</div><h2>Inside the engine</h2>
+<!-- arsa-motion:engine-lead -->
+<p class="field-lead">Follow one event from the incoming message to the rule check and its outcome.</p>
+<!-- /arsa-motion:engine-lead -->
 <div class="engine-circuit" id="engine-simulations" data-circuit data-route="mod" data-phase="ready">
   <script type="application/json" data-circuit-data>{"packs":[{"key":"mod","title":"Automoderation","names":["Ordinary message","Rule match"],"steps":[[["Message","Text received"],["Rule check","No match"],["Leave in chat","Message stays unchanged"]],[["Message","Text received"],["Rule check","Rule matched"],["Delete","No reply is sent to the chat"]]],"icons":["M4 5h16v12H9l-5 4z M8 9h8m-8 4h5","M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z M9 12l2 2 4-5"],"ends":["M5 12l4 4L19 6","M6 6l12 12M18 6L6 18"]},{"key":"asl","title":"ASL and QSL","names":["Read a field","Reject a write"],"steps":[[["Command","/balance"],["Schema-backed read","Read the coins field"],["Reply","12"]],[["Command","/setcoins 120"],["Schema check","The coins field allows 0–100"],["Reject write","Previous value stays intact"]]],"icons":["M8 5l-5 7 5 7m8-14 5 7-5 7m-2-15-4 16","M5 6c0-4 14-4 14 0v12c0 4-14 4-14 0z m0 1c0 4 14 4 14 0M5 12c0 4 14 4 14 0"],"ends":["M5 12l4 4L19 6","M6 6l12 12M18 6L6 18"]},{"key":"send","title":"Outgoing queue","names":["Serve by priority","Telegram asks to wait"],"steps":[[["In queue","Deletion and service summary"],["Choose a task","Deletion has higher priority"],["Send","Summary stays queued"]],[["In queue","A task is ready to send"],["API limit","Telegram returns retry_after"],["Retry later","The task waits until allowed"]]],"icons":["M4 5h16M4 12h13M4 19h9","M4 6h11m-4-4 4 4-4 4M20 18H9m4-4-4 4 4 4"],"ends":["M3 11l17-7-6 17-4-7zM10 14L20 4","M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0"]}],"text":{"start":"Start","resume":"Resume","replay":"Replay","pause":"Pause","ready":"Paused","running":"Playing","done":"Complete","stage":"Stage"}}</script>
   <div class="cc-layout">
@@ -338,7 +347,39 @@ cmd &quot;score&quot; {
   </div>
   <p class="cc-footer"><i aria-hidden="true"></i><span>The animation shows order, not execution time.</span></p>
 </div>
-<div class="engine-notes"><article><span aria-hidden="true">A / B</span><h3>How changes are validated</h3><p>We replay the same test events on two builds, compare decisions, CPU per update and tail latency. A faster isolated function does not prove a faster bot.</p></article><article><span aria-hidden="true">QSL</span><h3>Schema-driven data</h3><p>QSL defines field names, types and bounds. In the lab you can change a schema and run a command without accessing any group data.</p></article></div>
+<!-- arsa-motion:lab -->
+<article class="jpeg-lab" id="jpeg-lab" aria-labelledby="jpeg-lab-title">
+  <div class="lab-kicker"><span class="lab-index">02</span><span>Image lab</span><span class="lab-badge">Experiment · not enabled in the bot</span></div>
+  <h3 id="jpeg-lab-title">Two paths for one JPEG</h3>
+  <p class="lab-lead">A large photo need not stay in memory as a full frame. Decoding it in stripes produces the same 32 × 32 grid for image comparison. The matching rules stay the same.</p>
+  <figure class="lab-figure" aria-label="Flow diagram: full-frame and striped paths converge on one feature grid.">
+    <svg class="lab-art" viewBox="0 0 560 122" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+ <defs>
+  <linearGradient id="lab-moon" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#e7cfee"/><stop offset="1" stop-color="#a277b1"/></linearGradient>
+  <linearGradient id="lab-land" y2="1" x2="1"><stop stop-color="#9276ab"/><stop offset="1" stop-color="#473657"/></linearGradient>
+  <pattern id="lab-grid" width="7" height="7" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="4" height="4" rx="1" fill="#bca0cc"/></pattern>
+ </defs>
+ <g class="lab-gridlines"><path d="M14 25H546M14 61H546M14 97H546M86 12V110M210 12V110M351 12V110M478 12V110"/></g>
+ <g class="lab-traces"><path class="lab-wire" d="M94 61h39c22 0 20-27 50-27h185c26 0 23 27 51 27h43"/><path class="lab-wire striped" d="M94 61h39c22 0 20 27 50 27h185c26 0 23-27 51-27h43"/>
+ <path class="lab-signal native" pathLength="100" d="M94 61h39c22 0 20-27 50-27h185c26 0 23 27 51 27h43"/><path class="lab-signal stripes" pathLength="100" d="M94 61h39c22 0 20 27 50 27h185c26 0 23-27 51-27h43"/></g>
+ <g transform="translate(34 35)"><rect x="0" y="0" width="57" height="51" rx="8" fill="#211c2b" stroke="#766184"/><circle cx="40" cy="15" r="5.6" fill="url(#lab-moon)"/><path d="M4 40 19 20l11 14 6-7 17 13v5H4z" fill="url(#lab-land)"/><path d="m8 38 11-15 8 9" fill="none" stroke="#caaedb" stroke-width="1.4"/></g>
+ <g transform="translate(248 21)" class="lab-frame"><rect width="48" height="26" rx="4" fill="#2d2536" stroke="#a68db5"/><path d="m5 20 10-13 7 8 5-5 13 10z" fill="#8c739e"/><circle cx="33" cy="8" r="2.6" fill="#d9bde4"/></g>
+ <g transform="translate(247 74)" class="lab-strips" fill="none" stroke-linecap="round"><path d="M2 3h47M2 9h47M2 15h47M2 21h47" stroke="#766284" stroke-width="3"/><path class="lab-scan" d="M2 15h47" stroke="#d7b1e3" stroke-width="3"/></g>
+ <g transform="translate(467 36)"><rect x="-3" y="-1" width="51" height="50" rx="8" fill="#211b2a" stroke="#85758e"/><rect x="3" y="4" width="39" height="39" rx="2" fill="url(#lab-grid)"/></g>
+ <g fill="#b69dc2"><circle cx="96" cy="61" r="3"/><circle cx="459" cy="61" r="3"/></g>
+</svg>
+    <figcaption><span><i class="lab-key hybrid" aria-hidden="true"></i>Full frame</span><span><i class="lab-key striped" aria-hidden="true"></i>Stripes</span><span>Feature grid <b>32 × 32</b></span><button type="button" hidden data-lab-toggle class="lab-motion-toggle"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="lab-pause-icon" d="M8 6v12m8-12v12"/><path class="lab-play-icon" d="m8 5 10 7-10 7z"/></svg><span></span></button></figcaption>
+  </figure>
+  <fieldset class="lab-budget">
+    <legend>Compare reservation budgets</legend>
+    <input type="radio" name="jpeg-budget" id="jpeg-b16" value="16" aria-controls="jpeg-result-16" checked><label for="jpeg-b16">16 MiB</label>
+    <input type="radio" name="jpeg-budget" id="jpeg-b10" value="10" aria-controls="jpeg-result-10"><label for="jpeg-b10">10 MiB</label>
+    <div id="jpeg-result-16" class="lab-result result-16"><table><caption class="visually-hidden">16 MiB</caption><thead><tr><th scope="col"><span class="visually-hidden">Metric</span></th><th scope="col"><i class="lab-key hybrid" aria-hidden="true"></i>Hybrid</th><th scope="col"><i class="lab-key striped" aria-hidden="true"></i>All eligible in stripes</th></tr></thead><tbody><tr><th scope="row">Images/s</th><td>556<small></small></td><td>452<small></small></td></tr><tr><th scope="row">p99 latency</th><td>28.6<small>ms</small></td><td>48.7<small>ms</small></td></tr><tr><th scope="row">Peak RSS</th><td>28.3<small>MiB</small></td><td>27.7<small>MiB</small></td></tr></tbody></table><p class="lab-verdict">At 16 MiB the hybrid processed more images, at a slightly higher memory peak.</p></div><div id="jpeg-result-10" class="lab-result result-10"><table><caption class="visually-hidden">10 MiB</caption><thead><tr><th scope="col"><span class="visually-hidden">Metric</span></th><th scope="col"><i class="lab-key hybrid" aria-hidden="true"></i>Hybrid</th><th scope="col"><i class="lab-key striped" aria-hidden="true"></i>All eligible in stripes</th></tr></thead><tbody><tr><th scope="row">Images/s</th><td>339<small></small></td><td>423<small></small></td></tr><tr><th scope="row">p99 latency</th><td>66.6<small>ms</small></td><td>42.0<small>ms</small></td></tr><tr><th scope="row">Peak RSS</th><td>28.5<small>MiB</small></td><td>19.1<small>MiB</small></td></tr></tbody></table><p class="lab-verdict">At 10 MiB stripes won: higher throughput, lower tail latency and a smaller memory peak.</p></div>
+  </fieldset>
+  <details class="lab-method"><summary>What was measured<i class="field-chevron" aria-hidden="true"></i></summary><div><p>Twelve JPEGs on four logical Xeon cores. The hybrid kept small images on the native decoder and sent eligible sequential JPEGs with at least 2 MiB of decoded pixels to stripes. The other profile sent every eligible JPEG to stripes.</p><p>The reservation caps only accounted job memory. RSS measures the entire process and can exceed it. These are lab measurements, not live-bot throughput.</p><p>A progressive JPEG or an older fingerprint may require a full frame. The job waits for room; if no route can fit, the result is “not checked”, not “no match”.</p></div></details>
+</article>
+<!-- /arsa-motion:lab -->
+<div class="engine-notes"><article><span aria-hidden="true">A / B</span><h3>How changes are validated</h3><p>We replay the same test events on two builds, compare decisions, CPU per update and tail latency. A faster isolated function does not prove a faster bot.</p></article><article><span aria-hidden="true">QSL</span><h3>Schema-driven data</h3><p>Quick Schema Language (QSL) was created by the developer of Arsa Mod. It defines field names, types and bounds for ASL. You can change a schema in the playground without accessing group data.</p></article></div>
 <div class="engine-links"><a href="playground.html?lang=en">Open the mini IDE <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12l8-8M5 4h7v7"/></svg></a><a href="playground.html?lang=en&amp;mode=rules#rule-bench">Try rule tests <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12l8-8M5 4h7v7"/></svg></a></div>
 </section>
 <section id="faq" data-search="error faq unknown import not responding support troubleshooting">

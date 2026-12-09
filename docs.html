@@ -8,6 +8,9 @@
 <link rel="icon" type="image/svg+xml" href="arsa.svg">
 <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="glass.css"><link rel="stylesheet" href="reading.css"><link rel="stylesheet" href="identity.css"><script src="app.js" defer></script><script src="studio.js" defer></script>
 <link rel="stylesheet" href="pricing.css"><link rel="stylesheet" href="reference.css"><link rel="stylesheet" href="syntax.css?v=2"><script src="syntax.js?v=4" defer></script><link rel="stylesheet" href="guide-depth.css"><link rel="stylesheet" href="runtime-faq.css?v=2"><link rel="alternate" hreflang="ru" href="docs.html"><link rel="alternate" hreflang="en" href="docs-en.html"><link rel="alternate" hreflang="es" href="docs-es.html"><link rel="alternate" hreflang="de" href="docs-de.html"><link rel="alternate" hreflang="fr" href="docs-fr.html"><link rel="alternate" hreflang="pt-BR" href="docs-pt-br.html"><link rel="stylesheet" href="welcome.css"><script src="guide-boot.js"></script><script src="guide-flow.js" defer></script><link rel="stylesheet" href="type.css"><link rel="stylesheet" href="demo.css"><script src="demo.js" defer></script><link rel="stylesheet" href="engine.css"><link rel="stylesheet" href="engine-circuit.css?v=aligned-flow"><script src="engine-circuit.js?v=icon-flow" defer></script>
+<!-- arsa-motion:head -->
+<link rel="stylesheet" href="field-notes.css"><script src="field-notes.js" defer></script>
+<!-- /arsa-motion:head -->
 </head>
 <body class="guide-page" data-flow="{&quot;previous&quot;: &quot;Предыдущий раздел&quot;, &quot;next&quot;: &quot;Следующий раздел&quot;, &quot;toc&quot;: &quot;На этой странице&quot;}" data-local="{&quot;copy&quot;: &quot;Копировать&quot;, &quot;closeMenu&quot;: &quot;Закрыть меню&quot;, &quot;openMenu&quot;: &quot;Открыть меню&quot;, &quot;noResults&quot;: &quot;Ничего не найдено. Попробуй название раздела или команды.&quot;, &quot;copied&quot;: &quot;Скопировано&quot;, &quot;select&quot;: &quot;Текст выделен. Нажми Ctrl+C или ⌘C.&quot;, &quot;schema&quot;: &quot;СХЕМА QSL&quot;, &quot;unavailable&quot;: &quot;Не получилось загрузить команды. Скачай файл выше.&quot;}">
 <a class="skip" href="#main">К содержанию</a>
@@ -59,7 +62,10 @@
  <section id="filters" data-search="фильтры ссылки флуд спам скам 18+ фото спойлер hooks автомодерация">
   <div class="section-label">РУКОВОДСТВО</div><h2>Автомодерация</h2>
   <div class="automod-cases" id="examples"><p>Каждый пример показывает одно правило в тестовой супергруппе. Сообщения отправляет обычный участник, не администратор. Удаление не сопровождается публичным ответом бота; уведомления ищи в журнале, если подключён хук.</p>
-  <details class="demo-case guide-disclosure" id="auto-rate" data-toc="Частые сообщения" name="arsa-moderation" open>
+  <!-- arsa-motion:trace -->
+<aside class="trace-primer" aria-label="Как читать пример"><div class="trace-sequence" aria-label="Этапы обработки"><span>Сообщение</span><i aria-hidden="true">→</i><span>Проверка</span><i aria-hidden="true">→</i><span>Результат</span></div><a href="#jpeg-lab">К лаборатории JPEG<i class="field-chevron" aria-hidden="true"></i></a></aside>
+<!-- /arsa-motion:trace -->
+<details class="demo-case guide-disclosure" id="auto-rate" data-toc="Частые сообщения" name="arsa-moderation" open>
    <summary><span class="demo-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16v-4m5 4V8m5 8V5m4 11V9"/></svg></span><span class="disclosure-label"><strong>Частые сообщения</strong><small>Ограничивает частоту сообщений от одного участника.</small></span><span class="demo-expand" aria-hidden="true"></span></summary>
    <div class="demo-case-body">
     <div class="demo-description">
@@ -321,6 +327,9 @@ cmd &quot;score&quot; {
  </section>
  <section id="engine" data-search="Arsa engine engineering runtime pipeline benchmark QSL IDE">
 <div class="section-label">ARSA ENGINE</div><h2>Устройство движка</h2>
+<!-- arsa-motion:engine-lead -->
+<p class="field-lead">Проследи путь одного события: что бот получил, какое правило проверил и чем закончилась обработка.</p>
+<!-- /arsa-motion:engine-lead -->
 <div class="engine-circuit" id="engine-simulations" data-circuit data-route="mod" data-phase="ready">
   <script type="application/json" data-circuit-data>{"packs":[{"key":"mod","title":"Автомодерация","names":["Обычное сообщение","Совпадение с правилом"],"steps":[[["Сообщение","Текст получен"],["Проверка правила","Совпадений нет"],["Оставить в чате","Сообщение не изменено"]],[["Сообщение","Текст получен"],["Проверка правила","Правило сработало"],["Удалить","В чат не отправляется ответ"]]],"icons":["M4 5h16v12H9l-5 4z M8 9h8m-8 4h5","M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z M9 12l2 2 4-5"],"ends":["M5 12l4 4L19 6","M6 6l12 12M18 6L6 18"]},{"key":"asl","title":"ASL и QSL","names":["Прочитать поле","Отклонить запись"],"steps":[[["Команда","/balance"],["Чтение по схеме","Поле coins прочитано"],["Ответ","12"]],[["Команда","/setcoins 120"],["Проверка схемы","Поле coins принимает 0–100"],["Отклонить запись","Прежнее значение сохранено"]]],"icons":["M8 5l-5 7 5 7m8-14 5 7-5 7m-2-15-4 16","M5 6c0-4 14-4 14 0v12c0 4-14 4-14 0z m0 1c0 4 14 4 14 0M5 12c0 4 14 4 14 0"],"ends":["M5 12l4 4L19 6","M6 6l12 12M18 6L6 18"]},{"key":"send","title":"Исходящая очередь","names":["Обработать приоритет","Telegram просит подождать"],"steps":[[["В очереди","Удаление и служебная сводка"],["Выбор задачи","Удаление выше по приоритету"],["Отправка","Сводка остаётся в очереди"]],[["В очереди","Задача готова к отправке"],["Ограничение API","Telegram вернул retry_after"],["Повтор позже","Задача ждёт разрешённого времени"]]],"icons":["M4 5h16M4 12h13M4 19h9","M4 6h11m-4-4 4 4-4 4M20 18H9m4-4-4 4 4 4"],"ends":["M3 11l17-7-6 17-4-7zM10 14L20 4","M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0"]}],"text":{"start":"Начать","resume":"Продолжить","replay":"Повторить","pause":"Пауза","ready":"Остановлено","running":"Идёт показ","done":"Готово","stage":"Этап"}}</script>
   <div class="cc-layout">
@@ -338,7 +347,39 @@ cmd &quot;score&quot; {
   </div>
   <p class="cc-footer"><i aria-hidden="true"></i><span>Схема показывает порядок действий, а не время выполнения.</span></p>
 </div>
-<div class="engine-notes"><article><span aria-hidden="true">A / B</span><h3>Как проверяем изменения</h3><p>Один поток тестовых событий воспроизводится на двух сборках. Сравниваем совпадение решений, CPU на апдейт и длинный хвост задержек. Если выгода видна только на отдельной функции, она ещё не доказана для всего бота.</p></article><article><span aria-hidden="true">QSL</span><h3>Данные по схеме</h3><p>QSL описывает имена, типы и границы полей. В лаборатории можно менять схему, выполнять команду и проверять результат без доступа к данным группы.</p></article></div>
+<!-- arsa-motion:lab -->
+<article class="jpeg-lab" id="jpeg-lab" aria-labelledby="jpeg-lab-title">
+  <div class="lab-kicker"><span class="lab-index">02</span><span>Лаборатория изображений</span><span class="lab-badge">Эксперимент · не включён в боте</span></div>
+  <h3 id="jpeg-lab-title">Два пути для одного JPEG</h3>
+  <p class="lab-lead">Большую фотографию не всегда нужно держать в памяти целиком. Декодирование полосами собирает ту же сетку 32 × 32 для сравнения изображений. Правила совпадения не меняются.</p>
+  <figure class="lab-figure" aria-label="Макет потока: полный кадр и полосы сходятся в одну сетку признаков.">
+    <svg class="lab-art" viewBox="0 0 560 122" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+ <defs>
+  <linearGradient id="lab-moon" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#e7cfee"/><stop offset="1" stop-color="#a277b1"/></linearGradient>
+  <linearGradient id="lab-land" y2="1" x2="1"><stop stop-color="#9276ab"/><stop offset="1" stop-color="#473657"/></linearGradient>
+  <pattern id="lab-grid" width="7" height="7" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="4" height="4" rx="1" fill="#bca0cc"/></pattern>
+ </defs>
+ <g class="lab-gridlines"><path d="M14 25H546M14 61H546M14 97H546M86 12V110M210 12V110M351 12V110M478 12V110"/></g>
+ <g class="lab-traces"><path class="lab-wire" d="M94 61h39c22 0 20-27 50-27h185c26 0 23 27 51 27h43"/><path class="lab-wire striped" d="M94 61h39c22 0 20 27 50 27h185c26 0 23-27 51-27h43"/>
+ <path class="lab-signal native" pathLength="100" d="M94 61h39c22 0 20-27 50-27h185c26 0 23 27 51 27h43"/><path class="lab-signal stripes" pathLength="100" d="M94 61h39c22 0 20 27 50 27h185c26 0 23-27 51-27h43"/></g>
+ <g transform="translate(34 35)"><rect x="0" y="0" width="57" height="51" rx="8" fill="#211c2b" stroke="#766184"/><circle cx="40" cy="15" r="5.6" fill="url(#lab-moon)"/><path d="M4 40 19 20l11 14 6-7 17 13v5H4z" fill="url(#lab-land)"/><path d="m8 38 11-15 8 9" fill="none" stroke="#caaedb" stroke-width="1.4"/></g>
+ <g transform="translate(248 21)" class="lab-frame"><rect width="48" height="26" rx="4" fill="#2d2536" stroke="#a68db5"/><path d="m5 20 10-13 7 8 5-5 13 10z" fill="#8c739e"/><circle cx="33" cy="8" r="2.6" fill="#d9bde4"/></g>
+ <g transform="translate(247 74)" class="lab-strips" fill="none" stroke-linecap="round"><path d="M2 3h47M2 9h47M2 15h47M2 21h47" stroke="#766284" stroke-width="3"/><path class="lab-scan" d="M2 15h47" stroke="#d7b1e3" stroke-width="3"/></g>
+ <g transform="translate(467 36)"><rect x="-3" y="-1" width="51" height="50" rx="8" fill="#211b2a" stroke="#85758e"/><rect x="3" y="4" width="39" height="39" rx="2" fill="url(#lab-grid)"/></g>
+ <g fill="#b69dc2"><circle cx="96" cy="61" r="3"/><circle cx="459" cy="61" r="3"/></g>
+</svg>
+    <figcaption><span><i class="lab-key hybrid" aria-hidden="true"></i>Полный кадр</span><span><i class="lab-key striped" aria-hidden="true"></i>Полосы</span><span>Сетка признаков <b>32 × 32</b></span><button type="button" hidden data-lab-toggle class="lab-motion-toggle"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="lab-pause-icon" d="M8 6v12m8-12v12"/><path class="lab-play-icon" d="m8 5 10 7-10 7z"/></svg><span></span></button></figcaption>
+  </figure>
+  <fieldset class="lab-budget">
+    <legend>Сравнить бюджет резерва</legend>
+    <input type="radio" name="jpeg-budget" id="jpeg-b16" value="16" aria-controls="jpeg-result-16" checked><label for="jpeg-b16">16 МиБ</label>
+    <input type="radio" name="jpeg-budget" id="jpeg-b10" value="10" aria-controls="jpeg-result-10"><label for="jpeg-b10">10 МиБ</label>
+    <div id="jpeg-result-16" class="lab-result result-16"><table><caption class="visually-hidden">16 МиБ</caption><thead><tr><th scope="col"><span class="visually-hidden">Показатель</span></th><th scope="col"><i class="lab-key hybrid" aria-hidden="true"></i>Гибрид</th><th scope="col"><i class="lab-key striped" aria-hidden="true"></i>Все подходящие JPEG полосами</th></tr></thead><tbody><tr><th scope="row">Изображений/с</th><td>556<small></small></td><td>452<small></small></td></tr><tr><th scope="row">Задержка p99</th><td>28,6<small>мс</small></td><td>48,7<small>мс</small></td></tr><tr><th scope="row">Пик RSS</th><td>28,3<small>МиБ</small></td><td>27,7<small>МиБ</small></td></tr></tbody></table><p class="lab-verdict">При 16 МиБ гибрид обработал больше изображений, но занял немного больше памяти.</p></div><div id="jpeg-result-10" class="lab-result result-10"><table><caption class="visually-hidden">10 МиБ</caption><thead><tr><th scope="col"><span class="visually-hidden">Показатель</span></th><th scope="col"><i class="lab-key hybrid" aria-hidden="true"></i>Гибрид</th><th scope="col"><i class="lab-key striped" aria-hidden="true"></i>Все подходящие JPEG полосами</th></tr></thead><tbody><tr><th scope="row">Изображений/с</th><td>339<small></small></td><td>423<small></small></td></tr><tr><th scope="row">Задержка p99</th><td>66,6<small>мс</small></td><td>42,0<small>мс</small></td></tr><tr><th scope="row">Пик RSS</th><td>28,5<small>МиБ</small></td><td>19,1<small>МиБ</small></td></tr></tbody></table><p class="lab-verdict">При 10 МиБ выиграли полосы: выше пропускная способность, ниже задержка и пик памяти.</p></div>
+  </fieldset>
+  <details class="lab-method"><summary>Что именно сравнивали<i class="field-chevron" aria-hidden="true"></i></summary><div><p>12 JPEG, четыре логических ядра Xeon. Гибрид оставлял маленькие изображения штатному декодеру и отправлял подходящие последовательные JPEG с объёмом декодированных пикселей от 2 МиБ в полосы. Во втором режиме все подходящие JPEG шли в полосы.</p><p>Резерв ограничивает только учтённую память задач. RSS показывает память всего процесса, поэтому он может быть выше. Это замер стенда, не обещание скорости бота.</p><p>Если прогрессивный JPEG или старый отпечаток требует полный кадр, задача ждёт память. Если ни один путь не подходит, результат «не проверено», а не «совпадений нет».</p></div></details>
+</article>
+<!-- /arsa-motion:lab -->
+<div class="engine-notes"><article><span aria-hidden="true">A / B</span><h3>Как проверяем изменения</h3><p>Один поток тестовых событий воспроизводится на двух сборках. Сравниваем совпадение решений, CPU на апдейт и длинный хвост задержек. Если выгода видна только на отдельной функции, она ещё не доказана для всего бота.</p></article><article><span aria-hidden="true">QSL</span><h3>Данные по схеме</h3><p>Quick Schema Language (QSL) создан разработчиком Arsa Mod. Он описывает имена, типы и границы полей для ASL. В песочнице можно менять схему без доступа к данным группы.</p></article></div>
 <div class="engine-links"><a href="playground.html?lang=ru">Открыть мини-IDE <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12l8-8M5 4h7v7"/></svg></a><a href="playground.html?lang=ru&amp;mode=rules#rule-bench">Проверить правила <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12l8-8M5 4h7v7"/></svg></a></div>
 </section>
 <section id="faq" data-search="ошибка faq неизвестный импорт команда не отвечает поддержка">

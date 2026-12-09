@@ -25,6 +25,7 @@
     panels[j].hidden=!on;
    }
    if(focus)buttons[i].focus();
+   root.dispatchEvent(new Event("workbench:panelchange"));
   }
   function fromHash(){
    const key=location.hash.slice(1),el=key&&document.getElementById(key);

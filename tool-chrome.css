@@ -1,0 +1,51 @@
+/* Same optical grid on every tool. The optional engine status occupies a named track,
+   never the space between the logo and the navigation. */
+/* Keep the document gutter the same width even when just one tool needs it. */
+:root{scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:#65536f #151219;scroll-padding-top:calc(var(--tool-head-height,4rem) + 4rem)}
+html::-webkit-scrollbar{width:10px;height:10px}
+.tool-header{position:sticky;inset-block-start:0;z-index:20}
+.tool-page .tool-rail,.aslq-ui #lab-surface .workspace-toolbar{position:sticky;inset-block-start:var(--tool-head-height,4rem);z-index:6;background:#1c1722;border-radius:.61rem .61rem 0 0}
+@media(max-height:500px){.tool-header,.tool-page .tool-rail,.aslq-ui #lab-surface .workspace-toolbar{position:relative;inset-block-start:auto}:root{scroll-padding-top:.5rem}}
+.tool-header,.tool-intro{
+ --chrome-ink:#f1e9f5;--chrome-muted:#c6b9ce;--chrome-line:#403548;--chrome-accent:#d2b4e2;
+ --chrome-font:system-ui,-apple-system,"Segoe UI",sans-serif
+}
+.tool-header .tool-wrap,#lab.tool-wrap{width:min(calc(100% - clamp(1.75rem,6vw,4rem)),72rem);max-width:none;margin-inline:auto;min-width:0}
+.tool-header{background:#151219;border-block-end:1px solid #403548;color:var(--chrome-ink)}
+.tool-header .tool-header-inner{display:grid;grid-template-columns:clamp(10rem,17vw,13rem) minmax(0,1fr) auto;grid-template-areas:"brand nav status";gap:0 1rem;align-items:center;min-height:4rem;padding:0}
+.tool-header .tool-brand{grid-area:brand;justify-self:start;display:inline-flex;align-items:center;gap:.63rem;color:var(--chrome-ink);text-decoration:none;font:720 1.06rem/1.22 var(--chrome-font);white-space:nowrap}
+.tool-header .tool-brand img{display:block;width:36px;height:36px;border-radius:9px}
+.tool-header .tool-brand strong{color:var(--chrome-accent);font-weight:inherit}
+.tool-header .tool-brand small{display:block;margin-block-start:1px;color:var(--chrome-muted);font:500 .72rem/1.22 var(--chrome-font)}
+.tool-header .tool-nav{grid-area:nav;display:grid;grid-template-columns:4.1rem 9.8rem minmax(0,12rem);align-items:stretch;justify-content:start;gap:0}
+.tool-header .tool-nav a{position:relative;display:flex;align-items:center;justify-self:start;min-width:0;min-height:2.8rem;max-width:100%;padding:.35rem .12rem .35rem 0;border:0;color:var(--chrome-muted);font:550 .90rem/1.3 var(--chrome-font);text-decoration:none;overflow-wrap:anywhere}
+.tool-header .tool-nav a::after{display:none}
+.tool-header .tool-nav a:hover,.tool-header .tool-nav a[aria-current=page]{color:var(--chrome-ink)}
+.tool-header .tool-nav a[aria-current=page]::after{display:block;content:"";position:absolute;inset-inline:0 .12rem;inset-block-end:.16rem;height:2px;background:var(--chrome-accent);border-radius:2px}
+.tool-header .engine{grid-area:status;justify-self:end;max-width:12rem;margin:0}
+#lab .tool-intro{position:relative;z-index:8;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.65rem;min-height:5.65rem;max-width:none;margin:0;padding:.78rem 0}
+#lab .tool-intro h1{margin:0;font:700 clamp(1.7rem,3.1vw,2.45rem)/1.14 var(--arsa-display,Georgia,serif);letter-spacing:-.035em;overflow-wrap:anywhere}
+.tool-context{position:relative;justify-self:end;color:var(--chrome-ink);font:500 .875rem/1.45 var(--chrome-font)}
+.tool-context summary{min-height:44px;display:flex;gap:.4rem;align-items:center;color:var(--chrome-muted);cursor:pointer;list-style:none;user-select:none}
+.tool-context summary::-webkit-details-marker{display:none}
+.tool-context summary:hover,.tool-context[open] summary{color:var(--chrome-ink)}
+.tool-context summary svg,.tool-description a svg{flex:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.tool-context summary:focus-visible,.tool-header :is(a,button):focus-visible,.tool-description a:focus-visible{outline:2px solid #d8aaf4;outline-offset:3px}
+.tool-description{position:absolute;inset-inline-end:0;inset-block-start:calc(100% + .12rem);z-index:2;width:min(24rem,calc(100vw - 3.25rem));padding:.85rem 1rem;background:#241e2a;color:var(--chrome-ink);border:1px solid #65566e;border-radius:.55rem;box-shadow:0 3px 10px #100c1840}
+#lab .tool-intro .tool-description p{margin:0 0 .55rem;color:var(--chrome-muted);font:500 .91rem/1.5 var(--chrome-font)}
+.tool-description a{color:var(--chrome-ink);text-decoration-color:#aa90b9;text-underline-offset:.18em}
+.tool-description a svg{width:.9em;height:.9em;vertical-align:-.12em;fill:none}
+@media(max-width:850px){
+ .tool-header .tool-header-inner{min-height:0;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand status" "nav nav";padding:.56rem 0 .1rem;gap:.16rem .75rem}
+ .tool-header .tool-nav{grid-template-columns:4.1rem 9.8rem minmax(0,12rem)}
+ .tool-header .engine{max-width:10rem}
+}
+@media(max-width:500px){
+ .tool-header .tool-nav{grid-template-columns:minmax(0,.62fr) minmax(0,1fr) minmax(0,1.15fr);width:100%}
+ .tool-header .tool-nav a{min-height:3rem;padding-inline-end:.32rem;font-size:.83rem}
+ #lab .tool-intro{min-height:4.4rem;padding:.55rem 0}
+ #lab .tool-intro h1{font-size:clamp(1.45rem,6.5vw,1.9rem)}
+ .tool-context summary{width:2.65rem;justify-content:center}
+ .tool-context summary>span{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
+@media(forced-colors:active){.tool-header .tool-nav a[aria-current=page]{border-bottom:2px solid Highlight}}

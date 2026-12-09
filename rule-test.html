@@ -4,10 +4,11 @@
 <meta name="theme-color" content="#151219">
 <title>Проверка правил · Arsa Mod</title>
 <link rel="icon" type="image/svg+xml" href="arsa.svg">
-<link rel="stylesheet" href="type.css"><link rel="stylesheet" href="tool-workbench.css">
+<link rel="stylesheet" href="type.css"><link rel="stylesheet" href="tool-workbench.css?v=desk2">
 <script src="aslq-nav.js" defer></script>
 <script type="module" src="ide.mjs?v=aslq"></script>
-<script src="tool-workbench.js" defer></script>
+<script src="tool-workbench.js?v=desk2" defer></script>
+<link rel="stylesheet" href="tool-chrome.css?v=desk2"><script src="tool-windows.js?v=desk2" defer></script>
 </head><body class="tool-page">
 <a class="tool-skip" href="#lab" data-wb="skip">К рабочей области</a>
 <header class="tool-header"><div class="tool-wrap tool-header-inner">
@@ -15,7 +16,7 @@
   <nav class="tool-nav" aria-label="Инструменты" data-tool-label><a href="playground.html" data-tool="aslq">ASLQ</a><a href="rule-test.html" data-tool="rules" aria-current="page">Проверка правил</a><a href="banner-editor.html" data-tool="banners">Шаблоны баннеров</a></nav>
  </div></header>
 <main class="tool-wrap" id="lab" tabindex="-1">
- <section class="tool-intro"><h1 id="rules-title" data-ide="3">Проверка правил</h1><p data-ide="5">Проверь правило на примерах. Модель работает в браузере и не отправляет ничего в Telegram.</p></section>
+ <section class="tool-intro"><h1 id="rules-title" data-ide="3">Проверка правил</h1><details class="tool-context"><summary><svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 9.5v4m0-7.1v.1"/></svg><span data-ui-help>Справка</span></summary><div class="tool-description"><p data-ide="5">Проверь правило на примерах. Модель работает в браузере и не отправляет ничего в Telegram.</p><a href="docs.html#settings" data-ui-guide="settings">Настройки группы <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9m-4-4 4 4-4 4"/></svg></a></div></details></section>
  <div class="tool-workbench" id="rule-bench" data-wb>
 <div class="tool-rail"><div class="tool-tabs" data-wb-tabs role="tablist" aria-label="Тип проверки" data-wb-label="ruleType" hidden><button type="button" role="tab" id="tab-flood" aria-controls="pane-flood" aria-selected="true" tabindex="0" data-ide="6">Антифлуд</button><button type="button" role="tab" id="tab-words" aria-controls="pane-words" aria-selected="false" tabindex="-1" data-ide="7">Слова и фразы</button><button type="button" role="tab" id="tab-regex" aria-controls="pane-regex" aria-selected="false" tabindex="-1" data-ide="8">Regexp для ссылок</button></div></div><section id="pane-flood" class="tool-mode" data-wb-panel><form id="test-flood" class="tool-columns">
    <div class="tool-pane tool-input"><h2 data-wb="input">Входные данные</h2><p class="tool-hint" data-ide="13">По одному событию на строку. Время не убывает. Лимит считается отдельно для каждого имени.</p>

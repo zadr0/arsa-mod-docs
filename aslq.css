@@ -25,3 +25,14 @@ body.aslq-ui{background:#151219;background-image:none}
  .aslq-nav{order:3;width:100%}
  .aslq-ui .engine{margin-inline-start:auto}
 }
+
+/* Match the header grid and first toolbar edge without altering ASLQ's dock,
+   editor heights, divider, worker or WebAssembly lifecycle. */
+.aslq-ui #lab-surface .workbench{padding:0;overflow:visible;border:1px solid #403548;background:#1c1722}
+.aslq-ui #lab-surface .workspace-toolbar{
+ min-height:3.15rem;margin:0;padding:.35rem clamp(.8rem,2vw,1.25rem);
+ box-sizing:border-box;border-bottom:1px solid #403548
+}
+.aslq-ui #lab-surface .workspace-tools{margin:0;align-items:center;column-gap:.7rem}
+.aslq-ui #lab-surface .workspace-execute{margin:0}
+.aslq-ui #lab-surface .workbench-foot{margin:0}

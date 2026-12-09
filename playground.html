@@ -9,27 +9,26 @@
 <link rel="stylesheet" href="ide.css">
 <link rel="stylesheet" href="workspace.css">
 <link rel="stylesheet" href="dual-workspace.css">
+<script src="aslq-nav.js" defer></script>
 <script type="module" src="example-picker.mjs"></script>
 <link rel="stylesheet" href="editor-assist.css">
 <script type="module" src="workspace.mjs?v=aslq"></script>
 <script type="module" src="editor-assist.mjs"></script>
 <script type="module" src="ide.mjs?v=aslq"></script>
-<link rel="stylesheet" href="aslq.css"><script src="aslq-nav.js" defer></script><script src="playground.js?v=aslq" defer></script>
-<link rel="stylesheet" href="syntax.css?v=2"><script src="syntax.js?v=3" defer></script><link rel="stylesheet" href="type.css"></head>
+<link rel="stylesheet" href="aslq.css?v=desk2"><script src="playground.js?v=aslq" defer></script>
+<link rel="stylesheet" href="syntax.css?v=2"><script src="syntax.js?v=3" defer></script><link rel="stylesheet" href="type.css"><link rel="stylesheet" href="tool-chrome.css?v=desk2"><link rel="stylesheet" href="tool-float.css?v=3"><script src="tool-windows.js?v=desk3" defer></script></head>
 <body class="aslq-ui">
 <a class="skip" href="#lab" data-t="skip">Перейти к редактору</a>
-<header class="top">
-  <div class="wrap top-inner">
-    <a class="brand" id="home-link" href="./"><img src="arsa.svg" alt="" width="40" height="40"><span>Arsa <strong>Mod</strong><small data-t="back">К документации</small></span></a>
-    <nav class="aslq-nav" aria-label="Инструменты" data-tool-label><a href="playground.html" data-tool="aslq">ASLQ</a><a href="rule-test.html" data-tool="rules">Проверка правил</a><a href="banner-editor.html" data-tool="banners">Шаблоны баннеров</a></nav>
+<header class="tool-header">
+  <div class="tool-wrap tool-header-inner">
+    <a class="tool-brand" id="home-link" href="./"><img src="arsa.svg" alt="" width="36" height="36"><span>Arsa <strong>Mod</strong><small data-t="back">К документации</small></span></a>
+    <nav class="tool-nav" aria-label="Инструменты" data-tool-label><a href="playground.html" data-tool="aslq">ASLQ</a><a href="rule-test.html" data-tool="rules">Проверка правил</a><a href="banner-editor.html" data-tool="banners">Шаблоны баннеров</a></nav>
     <div class="engine"><span class="led" id="engine-light"></span>WebAssembly <span id="engine-status" data-t="loading">Загрузка</span></div>
   </div>
 </header>
-<main class="wrap" id="lab">
-  <section class="intro">
-    <h1>ASLQ</h1>
-    <p data-t="intro">Проверяй команды ASL и схемы QSL до установки в бота. Код выполняется в браузере, без отправки в Telegram.</p>
-  </section>
+<main class="wrap tool-wrap" id="lab">
+  <section class="tool-intro">
+    <h1>ASLQ</h1><details class="tool-context"><summary><svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 9.5v4m0-7.1v.1"/></svg><span data-ui-help>Справка</span></summary><div class="tool-description"><p data-t="intro">Проверяй команды ASL и схемы QSL до установки в бота. Код выполняется в браузере, без отправки в Telegram.</p><a href="docs.html#instructions" data-ui-guide="instructions">Справочник ASL <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9m-4-4 4 4-4 4"/></svg></a></div></details></section>
   <div id="lab-surface" data-mode="both">
   <div class="workbench" id="bench">
     <div class="workspace-toolbar">

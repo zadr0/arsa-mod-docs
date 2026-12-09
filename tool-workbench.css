@@ -1,3 +1,4 @@
+@import url('tool-float.css?v=3');
 /* Shared editing surface for the rules and banner tools. */
 :root{
  color-scheme:dark;--page:#151219;--surface:#1c1722;--input:#151219;
@@ -108,3 +109,16 @@ body{margin:0;background:var(--page);color:var(--ink);font:1rem/1.53 var(--text)
 @media(forced-colors:active){
  .tool-tabs button[aria-selected=true],.tool-nav a[aria-current=page]{border-bottom:2px solid Highlight}
 }
+
+/* One unchanging rail, with tool-specific controls below it. */
+.tool-rail{display:grid;grid-template-columns:minmax(0,1fr) auto;min-height:3.15rem;align-items:stretch;gap:0 .8rem}
+.tool-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:0;max-width:37.5rem}
+.tool-tabs button{display:flex;align-items:center;justify-content:flex-start;min-width:0;width:max-content;max-width:100%;padding-inline-end:.45rem;text-wrap:balance;overflow-wrap:anywhere}
+.tool-columns{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:849px){
+ .tool-rail{display:block;padding-inline:clamp(.75rem,2vw,1.25rem)}
+ .tool-tabs{max-width:none;min-height:3.05rem}
+ .tool-tabs button{min-height:3.05rem;padding-inline-end:.42rem}
+}
+@media(max-width:760px){.tool-columns{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:500px){.tool-rail{display:block}.tool-tabs{min-height:3.55rem}.tool-tabs button{min-height:3.55rem;font-size:.82rem}}

@@ -1,5 +1,4 @@
 /* The canvas is specific to banners. Navigation, tabs and all fields are shared. */
-.banner-columns{--input-track:minmax(0,.92fr);--output-track:minmax(0,1.25fr)}
 .banner-type-row{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr) minmax(0,.78fr)}
 .banner-heat-row{grid-template-columns:repeat(3,minmax(0,1fr))}
 .banner-toggle{display:flex;align-items:center;gap:.48rem;margin-block:.65rem 0;color:var(--muted);font:.91rem/1.45 var(--text)}

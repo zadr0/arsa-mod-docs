@@ -5,10 +5,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Шаблоны баннеров · Arsa Mod</title>
 <link rel="icon" type="image/svg+xml" href="arsa.svg">
-<link rel="stylesheet" href="type.css"><link rel="stylesheet" href="tool-workbench.css">
-<link rel="stylesheet" href="banner-editor.css?v=workbench-1">
+<link rel="stylesheet" href="type.css"><link rel="stylesheet" href="tool-workbench.css?v=desk2">
+<link rel="stylesheet" href="banner-editor.css?v=desk2">
 <script src="banner-editor.js?v=workbench-1" defer></script>
-<script src="tool-workbench.js" defer></script>
+<script src="tool-workbench.js?v=desk2" defer></script>
+<link rel="stylesheet" href="tool-chrome.css?v=desk2"><script src="tool-windows.js?v=desk2" defer></script>
 </head><body class="tool-page">
 <a class="tool-skip" href="#lab" data-wb="skip">К рабочей области</a>
 <header class="tool-header"><div class="tool-wrap tool-header-inner">
@@ -16,9 +17,9 @@
   <nav class="tool-nav" aria-label="Инструменты" data-tool-label><a href="playground.html" data-tool="aslq">ASLQ</a><a href="rule-test.html" data-tool="rules">Проверка правил</a><a href="banner-editor.html" data-tool="banners" aria-current="page">Шаблоны баннеров</a></nav>
  </div></header>
 <main class="tool-wrap" id="lab" tabindex="-1">
- <section class="tool-intro"><h1>Шаблоны баннеров</h1><p>Размести показатели на фоне и собери пакет для бота. В шаблон попадут только те поля, которые ты добавишь.</p></section>
+ <section class="tool-intro"><h1>Шаблоны баннеров</h1><details class="tool-context"><summary><svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 9.5v4m0-7.1v.1"/></svg><span data-ui-help>Справка</span></summary><div class="tool-description"><p>Размести показатели на фоне и собери пакет для бота. В шаблон попадут только те поля, которые ты добавишь.</p><a href="banner-guide.html" data-ui-guide="banner-guide">Справочник синтаксиса <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9m-4-4 4 4-4 4"/></svg></a></div></details></section>
  <div class="tool-workbench" data-wb>
-<div class="tool-rail"><div class="tool-tabs" data-wb-tabs role="tablist" aria-label="Редактор баннера" hidden><button type="button" role="tab" id="tab-layout" aria-controls="pane-layout" aria-selected="true" tabindex="0">Расстановка</button><button type="button" role="tab" id="tab-source" aria-controls="pane-source" aria-selected="false" tabindex="-1">Декларация</button><button type="button" role="tab" id="tab-assets" aria-controls="pane-assets" aria-selected="false" tabindex="-1">Изображения</button></div><a class="tool-reference" href="banner-guide.html">Справочник синтаксиса <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9m-4-4 4 4-4 4"/></svg></a></div>
+<div class="tool-rail"><div class="tool-tabs" data-wb-tabs role="tablist" aria-label="Редактор баннера" hidden><button type="button" role="tab" id="tab-layout" aria-controls="pane-layout" aria-selected="true" tabindex="0">Поля</button><button type="button" role="tab" id="tab-source" aria-controls="pane-source" aria-selected="false" tabindex="-1">Код</button><button type="button" role="tab" id="tab-assets" aria-controls="pane-assets" aria-selected="false" tabindex="-1">Файлы</button></div></div>
  <div class="tool-columns banner-columns"><div class="tool-input">
 <section id="pane-layout" class="tool-mode" data-wb-panel>
  <div class="tool-pane"><h2 id="layout-title">Параметры элемента</h2>
